@@ -20,11 +20,9 @@ and select a batch, or choose `all_batches` for all 11 games without
 waiting between separate runs. No transfer starts automatically on push.
 Use a single run at a time to avoid duplicate Telegram session usage.
 Four downloads and four upload pipelines may run independently, with eight
-HTTP Range connections and six Telegram upload parts in flight per file. Four independent
-upload-only media TCP connections share the same existing key on Telegram-advertised
-media-only endpoints in the home DC. A single main RPC connection sends messages;
-if media endpoints are unavailable, parts retry via the existing main connection.
-No extra main connection or additional login is created. Rate-limit waits are respected.
+HTTP Range connections and six Telegram upload parts in flight per file, using
+one main Telegram connection. Dedicated experimental media connections were
+removed after the live server reported mismatched MTProto session IDs.
 When a download finishes, the next game can begin downloading while the
 previous file uploads. The worker waits for disk capacity only if necessary;
 message order follows transfer completion. A failed file does not stop siblings.

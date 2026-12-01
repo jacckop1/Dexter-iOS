@@ -38,7 +38,7 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
         seen = []
         all_started = asyncio.Event()
 
-        async def fake_process(client, game, index, disk, lock, base, downloads, uploads, part_sender=None):
+        async def fake_process(client, game, index, disk, lock, base, downloads, uploads):
             seen.append(index)
             if len(seen) == 4:
                 all_started.set()
