@@ -50,6 +50,4 @@ jobs:
         run: python -m unittest discover -s switch_uploader -p 'test_*.py' -v
 
       - name: Upload chosen batch in parallel
-        env:
-          SWITCH_DOWNLOAD_URLS: ${{ secrets.SWITCH_DOWNLOAD_URLS }}
         run: python switch_uploader/parallel_upload.py

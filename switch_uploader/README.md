@@ -8,12 +8,11 @@ legacy source diagnostics; it is not used by the new upload workflow.
 - `batch_2`: The Rogue Prince of Persia, Critical Strike Shooter: SWAT Rescue Missions, Sacre Bleu, FPS Bullet Storm.
 - `batch_3`: Hadean Tactics, Stolen Realm, Super Mario Galaxy 2.
 
-Add the GitHub Actions repository secret `SWITCH_DOWNLOAD_URLS`: paste all 11
-original signed proxy URLs in the order listed above, one URL per line.
-Do not commit these URLs or send them as workflow inputs because the repository
-is public and the URLs contain temporary access tokens. Replace that secret
-if the source tokens expire. The existing TG_API_ID, TG_API_HASH and
-TG_STRING_SESSION secrets are unchanged.
+Temporary signed source URLs are in `switch_uploader/temporary_urls.txt`, in
+the listed order. No additional download secret is required. Since this is a
+public temporary repository, these URLs are public until they expire; removing
+the file in a later commit does not erase prior Git history. The existing
+TG_API_ID, TG_API_HASH and TG_STRING_SESSION secrets are unchanged.
 
 Select **Actions → Nintendo Switch IPA to Saved Messages → Run workflow**
 and select one of the three batches. No transfer starts automatically on push.

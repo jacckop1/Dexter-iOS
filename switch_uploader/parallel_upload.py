@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Manual 4-game batches to the existing personal Telegram Premium session.
 
-Signed URLs arrive via a GitHub Actions secret, never through the repository.
+Signed URLs are loaded from the temporary download manifest.
 No thumbnail, same caption and filename convention as the previous uploader.
 """
 import asyncio
@@ -45,7 +45,7 @@ def load_batch(raw: str, batch: str) -> list[Game]:
         raise RuntimeError("Choose batch_1, batch_2, or batch_3")
     urls = [line.strip() for line in raw.splitlines() if line.strip()]
     if len(urls) != len(MANIFEST) or len(set(urls)) != len(MANIFEST):
-        raise RuntimeError("SWITCH_DOWNLOAD_URLS must contain all 11 distinct URLs, one per line")
+        raise RuntimeError("temporary_urls.txt must contain all 11 distinct URLs, one per line")
     games = []
     for i, (url, (name, version)) in enumerate(zip(urls, MANIFEST), 1):
         u = urlsplit(url)
@@ -140,7 +140,7 @@ async def run_batch(client, games: list[Game], base: Path) -> list[bool]:
 async def main():
     # Validate all configuration before opening a session.
     batch = os.getenv("GAME_BATCH", "")
-    games = load_batch(required_env("SWITCH_DOWNLOAD_URLS"), batch)
+    games = load_batch(Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8"), batch)
     client = TelegramClient(StringSession(required_env("TG_STRING_SESSION")),
                             int(required_env("TG_API_ID")), required_env("TG_API_HASH"),
                             connection_retries=10, request_retries=8, auto_reconnect=True, timeout=30)
