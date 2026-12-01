@@ -18,6 +18,7 @@ from telethon.sessions import StringSession
 from upload import Game, USER_TAG, safe_filename, required_env, inspect_remote, send_game_document
 from fast_download import fast_download
 from resilient_transfer import upload_big_parts
+from media_upload import MediaUploadPool
 
 MANIFEST = (
     ("Tears of the Kingdom", "1.0"),
@@ -36,6 +37,7 @@ BATCHES = {"batch_1": slice(0, 4), "batch_2": slice(4, 8), "batch_3": slice(8, 1
 PARALLEL_FILES = 4
 HTTP_CONNECTIONS_PER_FILE = 8
 TG_PARTS_PER_FILE = 6
+TG_MEDIA_CONNECTIONS = 4
 DISK_RESERVE = 1024 * 1024 * 1024
 
 
@@ -95,7 +97,7 @@ def probe(url: str) -> int:
 
 async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lock: asyncio.Lock,
                        base: Path, download_limit: asyncio.Semaphore,
-                       upload_limit: asyncio.Semaphore) -> bool:
+                       upload_limit: asyncio.Semaphore, part_sender=None) -> bool:
     label = f"switch-{index}"
     reserved = 0
     try:
@@ -123,7 +125,7 @@ async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lo
                 if size <= 10 * 1024 * 1024:
                     uploaded = await client.upload_file(str(out), file_name=game.filename)
                 else:
-                    uploaded = await upload_big_parts(client, out, concurrency=TG_PARTS_PER_FILE, label=label)
+                    uploaded = await upload_big_parts(client, out, concurrency=TG_PARTS_PER_FILE, label=label, part_sender=part_sender)
                 async with send_lock:
                     msg = await send_game_document(client, uploaded, game.filename)
                 if not msg:
@@ -141,12 +143,12 @@ async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lo
             await disk.release(reserved)
 
 
-async def run_batch(client, games: list[Game], base: Path) -> list[bool]:
+async def run_batch(client, games: list[Game], base: Path, part_sender=None) -> list[bool]:
     disk = DiskBudget(base)
     send_lock = asyncio.Lock()
     downloads = asyncio.Semaphore(PARALLEL_FILES)
     uploads = asyncio.Semaphore(PARALLEL_FILES)
-    return await asyncio.gather(*(process_game(client, g, i, disk, send_lock, base, downloads, uploads)
+    return await asyncio.gather(*(process_game(client, g, i, disk, send_lock, base, downloads, uploads, part_sender)
                                   for i, g in enumerate(games, 1)))
 
 
@@ -163,8 +165,12 @@ async def main():
         if not me or not await client.is_user_authorized() or getattr(me, "bot", False) or not getattr(me, "premium", False):
             raise RuntimeError("Active PERSONAL Telegram Premium account required")
         print(f"Selected {batch}: {len(games)} game(s), up to 4 parallel downloads and 4 independent uploads -> Saved Messages", flush=True)
-        with tempfile.TemporaryDirectory(prefix="switch-parallel-") as root:
-            results = await run_batch(client, games, Path(root))
+        pool = await MediaUploadPool.open(client, connections=TG_MEDIA_CONNECTIONS)
+        try:
+            with tempfile.TemporaryDirectory(prefix="switch-parallel-") as root:
+                results = await run_batch(client, games, Path(root), part_sender=pool.send_part)
+        finally:
+            await pool.close()
         failed = [g.name for g, ok in zip(games, results) if not ok]
         if failed:
             print("Failed: " + ", ".join(failed), flush=True)

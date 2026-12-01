@@ -122,7 +122,7 @@ def download_resumable(session: requests.Session, url: str, target: Path,
 
 
 async def upload_big_parts(client, path: Path, concurrency: int = 3,
-                           max_seconds: int = MAX_UPLOAD_SECONDS, label: str = "") -> types.InputFileBig:
+                           max_seconds: int = MAX_UPLOAD_SECONDS, label: str = "", part_sender=None) -> types.InputFileBig:
     """A failed 512 KiB Telegram part is retried in-place, not from part zero.
 
     Concurrent part requests are idempotent for a fixed file_id/index/payload.
@@ -164,7 +164,7 @@ async def upload_big_parts(client, path: Path, concurrency: int = 3,
                             file_total_parts=parts,
                             bytes=data,
                         )
-                        ok = await asyncio.wait_for(client(request), timeout=90)
+                        ok = await asyncio.wait_for((part_sender or client)(request), timeout=90)
                         if not ok:
                             raise RuntimeError("Telegram rejected a file part")
                         break

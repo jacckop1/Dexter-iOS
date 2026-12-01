@@ -7,7 +7,7 @@ on:
       batch:
         description: "all_batches prioritizes expiring links and pipelines all 11 games"
         required: true
-        default: all_batches
+        default: batch_3
         type: choice
         options:
           - batch_1
