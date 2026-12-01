@@ -7,11 +7,12 @@ on:
       batch:
         description: "Select which games to download and upload"
         required: true
-        default: first_two
+        default: batch_1
         type: choice
         options:
-          - first_two
-          - last_three
+          - batch_1
+          - batch_2
+          - batch_3
 
 permissions:
   contents: read
@@ -22,7 +23,7 @@ concurrency:
 
 jobs:
   send-games:
-    name: "Upload selected Switch IPAs - fast ranged downloads"
+    name: "Upload up to 4 games in parallel"
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -48,5 +49,7 @@ jobs:
       - name: Offline tests
         run: python -m unittest discover -s switch_uploader -p 'test_*.py' -v
 
-      - name: Upload chosen batch only
-        run: python switch_uploader/upload.py
+      - name: Upload chosen batch in parallel
+        env:
+          SWITCH_DOWNLOAD_URLS: ${{ secrets.SWITCH_DOWNLOAD_URLS }}
+        run: python switch_uploader/parallel_upload.py

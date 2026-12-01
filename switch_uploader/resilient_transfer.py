@@ -229,11 +229,15 @@ async def upload_big_parts(client, path: Path, concurrency: int = 3,
             last_done = done
 
     heartbeat = asyncio.create_task(progress_heartbeat())
+    workers = [asyncio.create_task(worker(i)) for i in range(concurrency)]
     try:
-        await asyncio.gather(*(worker(i) for i in range(concurrency)))
+        await asyncio.gather(*workers)
     finally:
         heartbeat.cancel()
-        await asyncio.gather(heartbeat, return_exceptions=True)
+        for task in workers:
+            if not task.done():
+                task.cancel()
+        await asyncio.gather(heartbeat, *workers, return_exceptions=True)
     if done != parts:
         raise RuntimeError("Telegram part acknowledgement mismatch")
     print(f"[{label}] All {parts:,} Telegram parts acknowledged", flush=True)

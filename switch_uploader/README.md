@@ -1,4 +1,37 @@
-# Nintendo Switch IPA: five pending games, two batches, no thumbnails
+# Nintendo Switch IPA: 11 new games in 3 manual parallel batches
+
+The current upload workflow uses the existing personal Telegram Premium session
+and sends documents to Saved Messages. The old five-game manifest remains for
+legacy source diagnostics; it is not used by the new upload workflow.
+
+- `batch_1`: Tears of the Kingdom, HunterX, SNIPER WARRIOR ELITE, Silver Axe.
+- `batch_2`: The Rogue Prince of Persia, Critical Strike Shooter: SWAT Rescue Missions, Sacre Bleu, FPS Bullet Storm.
+- `batch_3`: Hadean Tactics, Stolen Realm, Super Mario Galaxy 2.
+
+Add the GitHub Actions repository secret `SWITCH_DOWNLOAD_URLS`: paste all 11
+original signed proxy URLs in the order listed above, one URL per line.
+Do not commit these URLs or send them as workflow inputs because the repository
+is public and the URLs contain temporary access tokens. Replace that secret
+if the source tokens expire. The existing TG_API_ID, TG_API_HASH and
+TG_STRING_SESSION secrets are unchanged.
+
+Select **Actions → Nintendo Switch IPA to Saved Messages → Run workflow**
+and select one of the three batches. No transfer starts automatically on push.
+One client/session is used per selected batch. Up to four file transfers run
+concurrently (four HTTP Range connections and two Telegram upload-part streams
+per file). The worker waits for disk capacity only if necessary; message order
+follows transfer completion. A failed file does not stop its siblings.
+Final sends are serialized to avoid racing Telegram messages. Files retain the
+existing filename convention and fixed Arabic caption without thumbnails.
+
+The signed sources must support HTTP Range, fit the Telegram part limit, and
+remain valid throughout the transfer. Do not retry a whole batch blindly:
+successful files already sent to Saved Messages may be repeated.
+
+---
+
+## Previous five-game configuration (historical only)
+
 
 **Solateria was previously delivered and is excluded from this manifest.**
 
