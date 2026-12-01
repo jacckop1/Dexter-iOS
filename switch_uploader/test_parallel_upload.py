@@ -19,7 +19,7 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
     def test_batch_counts_and_no_overlap(self):
         raw = fake_urls()
         batches = [load_batch(raw, b) for b in BATCHES]
-        self.assertEqual([len(b) for b in batches], [4, 4, 3])
+        self.assertEqual([len(b) for b in batches], [4, 4, 3, 4])
         self.assertEqual([(g.name, g.version) for b in batches for g in b], list(MANIFEST))
 
     def test_mismatch_rejected(self):
@@ -34,7 +34,7 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
             load_batch("\n".join(lines[:4]), "batch_1")
 
     async def test_four_tasks_start_before_finishing(self):
-        games = load_batch(fake_urls(), "batch_1")
+        games = load_batch(fake_urls(), "batch_4")
         seen = []
         all_started = asyncio.Event()
 
@@ -89,3 +89,23 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
                     release_upload.set()
                     results = await asyncio.gather(*tasks)
                 self.assertEqual(results, [True, True])
+
+
+    def test_fourth_batch_preserves_all_four_distinct_files(self):
+        games = load_batch(fake_urls(), "batch_4")
+        self.assertEqual([g.name for g in games], ["Call of Duty"] + ["PUBG MOBILE"] * 3)
+        self.assertEqual(len({g.filename for g in games}), 4)
+        self.assertEqual(len({g.url for g in games}), 4)
+        self.assertTrue(all(f"PUBG MOBILE ({i})" in games[i].filename for i in (1, 2, 3)))
+
+    async def test_mobile_game_does_not_receive_switch_caption(self):
+        game = load_batch(fake_urls(), "batch_4")[0]
+        client = AsyncMock()
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            def fake_download(url, output, size, **kwargs):
+                output.write_bytes(b"PK\x03\x04")
+            send = AsyncMock(return_value=object())
+            with patch("parallel_upload.probe", return_value=4), patch("parallel_upload.fast_download", side_effect=fake_download), patch("parallel_upload.send_game_document", new=send):
+                self.assertTrue(await process_game(client, game, 1, DiskBudget(base), asyncio.Lock(), base, asyncio.Semaphore(1), asyncio.Semaphore(1)))
+            self.assertEqual(send.await_args.kwargs, {"caption": ""})

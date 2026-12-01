@@ -5,14 +5,15 @@ on:
   workflow_dispatch:
     inputs:
       batch:
-        description: "all_batches prioritizes expiring links and pipelines all 11 games"
+        description: "all_batches prioritizes expiring links and pipelines all 15 games"
         required: true
-        default: batch_3
+        default: batch_4
         type: choice
         options:
           - batch_1
           - batch_2
           - batch_3
+          - batch_4
           - all_batches
 
 permissions:

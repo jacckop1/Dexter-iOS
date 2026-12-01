@@ -31,8 +31,13 @@ MANIFEST = (
     ("Hadean Tactics", "2.1.24"),
     ("Stolen Realm", "1.0.0"),
     ("Super Mario Galaxy 2", "1.3.1"),
+    ("Call of Duty", "1.0.59"),
+    ("PUBG MOBILE", "4.7.0"),
+    ("PUBG MOBILE", "4.7.0"),
+    ("PUBG MOBILE", "4.7.0"),
 )
-BATCHES = {"batch_1": slice(0, 4), "batch_2": slice(4, 8), "batch_3": slice(8, 11)}
+BATCHES = {"batch_1": slice(0, 4), "batch_2": slice(4, 8), "batch_3": slice(8, 11), "batch_4": slice(11, 15)}
+MOBILE_TITLES = {"Call of Duty", "PUBG MOBILE"}
 PARALLEL_FILES = 4
 HTTP_CONNECTIONS_PER_FILE = 8
 TG_PARTS_PER_FILE = 6
@@ -52,11 +57,12 @@ def source_expiry(game: Game) -> int:
 def load_batch(raw: str, batch: str) -> list[Game]:
     """Validate exact titles/versions before using signed URLs; don't log them."""
     if batch not in BATCHES and batch != "all_batches":
-        raise RuntimeError("Choose batch_1, batch_2, batch_3, or all_batches")
+        raise RuntimeError("Choose batch_1, batch_2, batch_3, batch_4, or all_batches")
     urls = [line.strip() for line in raw.splitlines() if line.strip()]
     if len(urls) != len(MANIFEST) or len(set(urls)) != len(MANIFEST):
-        raise RuntimeError("temporary_urls.txt must contain all 11 distinct URLs, one per line")
+        raise RuntimeError("temporary_urls.txt must contain all 15 distinct URLs, one per line")
     games = []
+    pubg_number = 0
     for i, (url, (name, version)) in enumerate(zip(urls, MANIFEST), 1):
         u = urlsplit(url)
         if (u.scheme, u.hostname, u.path) != ("https", "shortkira.pages.dev", "/api/alturath-download"):
@@ -64,7 +70,11 @@ def load_batch(raw: str, batch: str) -> list[Game]:
         q = parse_qs(u.query)
         if q.get("name") != [name] or q.get("version") != [version] or not q.get("url"):
             raise RuntimeError(f"Link {i} does not match the expected name/version")
-        games.append(Game(name, version, url, "", safe_filename(f"{name} - {version} [ {USER_TAG} ].ipa")))
+        filename_title = name
+        if name == "PUBG MOBILE":
+            pubg_number += 1
+            filename_title = f"{name} ({pubg_number})"
+        games.append(Game(name, version, url, "", safe_filename(f"{filename_title} - {version} [ {USER_TAG} ].ipa")))
     return sorted(games, key=source_expiry) if batch == "all_batches" else games[BATCHES[batch]]
 
 
@@ -125,7 +135,10 @@ async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lo
                 else:
                     uploaded = await upload_big_parts(client, out, concurrency=TG_PARTS_PER_FILE, label=label)
                 async with send_lock:
-                    msg = await send_game_document(client, uploaded, game.filename)
+                    if game.name in MOBILE_TITLES:
+                        msg = await send_game_document(client, uploaded, game.filename, caption="")
+                    else:
+                        msg = await send_game_document(client, uploaded, game.filename)
                 if not msg:
                     raise RuntimeError("Telegram did not acknowledge delivery")
                 print(f"[{label}] SUCCESS: {game.filename}", flush=True)
@@ -165,7 +178,7 @@ async def main():
         print(f"Selected {batch}: {len(games)} game(s), up to 4 parallel downloads and 4 independent uploads -> Saved Messages", flush=True)
         with tempfile.TemporaryDirectory(prefix="switch-parallel-") as root:
             results = await run_batch(client, games, Path(root))
-        failed = [g.name for g, ok in zip(games, results) if not ok]
+        failed = [g.filename for g, ok in zip(games, results) if not ok]
         if failed:
             print("Failed: " + ", ".join(failed), flush=True)
             raise RuntimeError("One or more games failed; other successful files remain in Saved Messages")

@@ -1,4 +1,4 @@
-# Nintendo Switch IPA: 11 new games in 3 manual parallel batches
+# IPA uploads: 15 games in 4 manual parallel batches
 
 The current upload workflow uses the existing personal Telegram Premium session
 and sends documents to Saved Messages. The old five-game manifest remains for
@@ -6,8 +6,9 @@ legacy source diagnostics; it is not used by the new upload workflow.
 
 - `batch_1`: Tears of the Kingdom, HunterX, SNIPER WARRIOR ELITE, Silver Axe.
 - `batch_2`: The Rogue Prince of Persia, Critical Strike Shooter: SWAT Rescue Missions, Sacre Bleu, FPS Bullet Storm.
-- `batch_3` (default): Hadean Tactics, Stolen Realm, Super Mario Galaxy 2.
-- `all_batches`: all 11 games, earliest signed URL expiry first.
+- `batch_3`: Hadean Tactics, Stolen Realm, Super Mario Galaxy 2.
+- `batch_4` (default): Call of Duty and three PUBG MOBILE 4.7.0 variants, all four in parallel. PUBG files receive distinct numeric suffixes because the source names are identical.
+- `all_batches`: all 15 games, earliest signed URL expiry first.
 
 Temporary signed source URLs are in `switch_uploader/temporary_urls.txt`, in
 the listed order. No additional download secret is required. Since this is a
@@ -16,7 +17,7 @@ the file in a later commit does not erase prior Git history. The existing
 TG_API_ID, TG_API_HASH and TG_STRING_SESSION secrets are unchanged.
 
 Select **Actions → Nintendo Switch IPA to Saved Messages → Run workflow**
-and select a batch, or choose `all_batches` for all 11 games without
+and select a batch, or choose `all_batches` for all 15 games without
 waiting between separate runs. No transfer starts automatically on push.
 Use a single run at a time to avoid duplicate Telegram session usage.
 Four downloads and four upload pipelines may run independently, with eight
@@ -27,7 +28,7 @@ When a download finishes, the next game can begin downloading while the
 previous file uploads. The worker waits for disk capacity only if necessary;
 message order follows transfer completion. A failed file does not stop siblings.
 Final sends are serialized to avoid racing Telegram messages. Files retain the
-existing filename convention and fixed Arabic caption without thumbnails.
+existing filename convention without thumbnails. Switch files retain the existing caption; the fourth batch has no Switch-only caption.
 
 The signed sources must support HTTP Range, fit the Telegram part limit, and
 remain valid throughout the transfer. Do not retry a whole batch blindly:

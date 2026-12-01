@@ -122,7 +122,7 @@ def inspect_remote(http: requests.Session, url: str) -> int:
         return size
 
 
-async def send_game_document(client, uploaded, filename: str):
+async def send_game_document(client, uploaded, filename: str, caption: str = CAPTION):
     """Send only the IPA with a clean filename/caption; NO document thumbnail.
 
     Cover/icon metadata is kept in games.json, but is never fetched or sent.
@@ -131,7 +131,7 @@ async def send_game_document(client, uploaded, filename: str):
     """
     return await client.send_file(
         "me", uploaded,
-        caption=CAPTION,
+        caption=caption,
         force_document=True,
         parse_mode=None,
         attributes=[DocumentAttributeFilename(file_name=filename)],
