@@ -5,12 +5,12 @@ from pathlib import Path
 from urllib.parse import urlencode
 from unittest.mock import AsyncMock, patch
 
-from parallel_upload import MANIFEST, BATCHES, load_batch, run_batch
+from parallel_upload import MANIFEST, BATCHES, load_batch, run_batch, process_game, DiskBudget
 
 
 def fake_urls():
     return "\n".join("https://shortkira.pages.dev/api/alturath-download?" +
-                     urlencode({"url": f"https://example.invalid/{i}.ipa",
+                     urlencode({"url": f"https://example.invalid/{i}.ipa?e={1000-i}",
                                 "name": name, "version": ver})
                      for i, (name, ver) in enumerate(MANIFEST, 1))
 
@@ -38,7 +38,7 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
         seen = []
         all_started = asyncio.Event()
 
-        async def fake_process(client, game, index, disk, lock, base, semaphore):
+        async def fake_process(client, game, index, disk, lock, base, downloads, uploads):
             seen.append(index)
             if len(seen) == 4:
                 all_started.set()
@@ -49,3 +49,43 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
             result = await run_batch(object(), games, Path(root))
         self.assertEqual(seen, [1, 2, 3, 4])
         self.assertEqual(result, [True, False, True, True])
+
+
+    def test_all_prioritizes_expiring_links(self):
+        games = load_batch(fake_urls(), "all_batches")
+        self.assertEqual([(g.name, g.version) for g in games], list(reversed(MANIFEST)))
+
+    async def test_next_download_starts_while_first_upload_is_pending(self):
+        games = load_batch(fake_urls(), "batch_1")[:2]
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            downloading = asyncio.Semaphore(1)
+            uploading = asyncio.Semaphore(1)
+            disk = DiskBudget(base)
+            lock = asyncio.Lock()
+            first_upload = asyncio.Event()
+            release_upload = asyncio.Event()
+            second_download = asyncio.Event()
+            loop = asyncio.get_running_loop()
+
+            def fake_download(url, output, size, **kwargs):
+                output.write_bytes(b"PK\x03\x04")
+                if url == games[1].url:
+                    loop.call_soon_threadsafe(second_download.set)
+
+            async def fake_upload(*args, **kwargs):
+                first_upload.set()
+                await release_upload.wait()
+                return object()
+
+            client = AsyncMock()
+            client.upload_file.side_effect = fake_upload
+            with patch("parallel_upload.probe", return_value=4), patch("parallel_upload.fast_download", side_effect=fake_download), patch("parallel_upload.send_game_document", new=AsyncMock(return_value=object())):
+                tasks = [asyncio.create_task(process_game(client, game, i, disk, lock, base, downloading, uploading)) for i, game in enumerate(games, 1)]
+                try:
+                    await asyncio.wait_for(first_upload.wait(), 2)
+                    await asyncio.wait_for(second_download.wait(), 2)
+                finally:
+                    release_upload.set()
+                    results = await asyncio.gather(*tasks)
+                self.assertEqual(results, [True, True])

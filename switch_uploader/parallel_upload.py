@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manual 4-game batches to the existing personal Telegram Premium session.
+"""Pipelined 4-game transfers to the existing personal Telegram Premium session.
 
 Signed URLs are loaded from the temporary download manifest.
 No thumbnail, same caption and filename convention as the previous uploader.
@@ -34,15 +34,25 @@ MANIFEST = (
 )
 BATCHES = {"batch_1": slice(0, 4), "batch_2": slice(4, 8), "batch_3": slice(8, 11)}
 PARALLEL_FILES = 4
-HTTP_CONNECTIONS_PER_FILE = 4
-TG_PARTS_PER_FILE = 2
+HTTP_CONNECTIONS_PER_FILE = 8
+TG_PARTS_PER_FILE = 6
 DISK_RESERVE = 1024 * 1024 * 1024
+
+
+def source_expiry(game: Game) -> int:
+    """Order expiring links first without changing the source URL."""
+    original = parse_qs(urlsplit(game.url).query).get("url", [""])[0]
+    value = parse_qs(urlsplit(original).query).get("e", [""])[0]
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return 2**63 - 1
 
 
 def load_batch(raw: str, batch: str) -> list[Game]:
     """Validate exact titles/versions before using signed URLs; don't log them."""
-    if batch not in BATCHES:
-        raise RuntimeError("Choose batch_1, batch_2, or batch_3")
+    if batch not in BATCHES and batch != "all_batches":
+        raise RuntimeError("Choose batch_1, batch_2, batch_3, or all_batches")
     urls = [line.strip() for line in raw.splitlines() if line.strip()]
     if len(urls) != len(MANIFEST) or len(set(urls)) != len(MANIFEST):
         raise RuntimeError("temporary_urls.txt must contain all 11 distinct URLs, one per line")
@@ -55,7 +65,7 @@ def load_batch(raw: str, batch: str) -> list[Game]:
         if q.get("name") != [name] or q.get("version") != [version] or not q.get("url"):
             raise RuntimeError(f"Link {i} does not match the expected name/version")
         games.append(Game(name, version, url, "", safe_filename(f"{name} - {version} [ {USER_TAG} ].ipa")))
-    return games[BATCHES[batch]]
+    return sorted(games, key=source_expiry) if batch == "all_batches" else games[BATCHES[batch]]
 
 
 class DiskBudget:
@@ -84,56 +94,59 @@ def probe(url: str) -> int:
 
 
 async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lock: asyncio.Lock,
-                       base: Path, lane_limit: asyncio.Semaphore) -> bool:
+                       base: Path, download_limit: asyncio.Semaphore,
+                       upload_limit: asyncio.Semaphore) -> bool:
     label = f"switch-{index}"
-    async with lane_limit:
-        reserved = 0
-        try:
-            print(f"[{label}] START: {game.filename}", flush=True)
-            size = await asyncio.to_thread(probe, game.url)
-            print(f"[{label}] HTTP Range confirmed: {size:,} bytes", flush=True)
-            await disk.acquire(size)
-            reserved = size
-            with tempfile.TemporaryDirectory(prefix=f"{label}-", dir=base) as folder:
-                out = Path(folder) / game.filename
+    reserved = 0
+    try:
+        with tempfile.TemporaryDirectory(prefix=f"{label}-", dir=base) as folder:
+            out = Path(folder) / game.filename
+            async with download_limit:
+                print(f"[{label}] START: {game.filename}", flush=True)
+                size = await asyncio.to_thread(probe, game.url)
+                print(f"[{label}] HTTP Range confirmed: {size:,} bytes", flush=True)
+                await disk.acquire(size)
+                reserved = size
                 await asyncio.to_thread(fast_download, game.url, out, size,
                                         label=label, connections=HTTP_CONNECTIONS_PER_FILE,
-                                        block_size=8 * 1024 * 1024, idle_seconds=30)
+                                        block_size=32 * 1024 * 1024, idle_seconds=22)
                 if out.stat().st_size != size:
                     raise RuntimeError("Downloaded size mismatch")
-                # Reject HTML/error files even if a source lies about its media type.
                 with out.open("rb") as f:
                     if f.read(4) not in (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08"):
                         raise RuntimeError("Downloaded file is not a ZIP/IPA")
-                print(f"[{label}] Download verified; uploading to Telegram", flush=True)
+                print(f"[{label}] Download verified; ready to upload", flush=True)
+            # Release the download slot immediately so the next expiring URL
+            # can begin while this file is sending to Telegram.
+            async with upload_limit:
+                print(f"[{label}] Uploading to Telegram", flush=True)
                 if size <= 10 * 1024 * 1024:
                     uploaded = await client.upload_file(str(out), file_name=game.filename)
                 else:
                     uploaded = await upload_big_parts(client, out, concurrency=TG_PARTS_PER_FILE, label=label)
-                # Parts upload concurrently; only final send calls are serialized.
                 async with send_lock:
                     msg = await send_game_document(client, uploaded, game.filename)
                 if not msg:
                     raise RuntimeError("Telegram did not acknowledge delivery")
                 print(f"[{label}] SUCCESS: {game.filename}", flush=True)
-            return True
-        except Exception as exc:
-            # Never emit signed URLs or Telegram credentials from exceptions.
-            detail = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
-            if "://" in detail or "http" in detail.lower():
-                detail = type(exc).__name__
-            print(f"[{label}] FAILED: {detail}", flush=True)
-            return False
-        finally:
-            if reserved:
-                await disk.release(reserved)
+        return True
+    except Exception as exc:
+        detail = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
+        if "://" in detail or "http" in detail.lower():
+            detail = type(exc).__name__
+        print(f"[{label}] FAILED: {detail}", flush=True)
+        return False
+    finally:
+        if reserved:
+            await disk.release(reserved)
 
 
 async def run_batch(client, games: list[Game], base: Path) -> list[bool]:
     disk = DiskBudget(base)
     send_lock = asyncio.Lock()
-    lanes = asyncio.Semaphore(PARALLEL_FILES)
-    return await asyncio.gather(*(process_game(client, g, i, disk, send_lock, base, lanes)
+    downloads = asyncio.Semaphore(PARALLEL_FILES)
+    uploads = asyncio.Semaphore(PARALLEL_FILES)
+    return await asyncio.gather(*(process_game(client, g, i, disk, send_lock, base, downloads, uploads)
                                   for i, g in enumerate(games, 1)))
 
 
@@ -149,7 +162,7 @@ async def main():
         me = await client.get_me()
         if not me or not await client.is_user_authorized() or getattr(me, "bot", False) or not getattr(me, "premium", False):
             raise RuntimeError("Active PERSONAL Telegram Premium account required")
-        print(f"Selected {batch}: {len(games)} game(s), up to 4 parallel transfers -> Saved Messages", flush=True)
+        print(f"Selected {batch}: {len(games)} game(s), up to 4 parallel downloads and 4 independent uploads -> Saved Messages", flush=True)
         with tempfile.TemporaryDirectory(prefix="switch-parallel-") as root:
             results = await run_batch(client, games, Path(root))
         failed = [g.name for g, ok in zip(games, results) if not ok]

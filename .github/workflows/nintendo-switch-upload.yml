@@ -5,14 +5,15 @@ on:
   workflow_dispatch:
     inputs:
       batch:
-        description: "Select which games to download and upload"
+        description: "all_batches prioritizes expiring links and pipelines all 11 games"
         required: true
-        default: batch_1
+        default: all_batches
         type: choice
         options:
           - batch_1
           - batch_2
           - batch_3
+          - all_batches
 
 permissions:
   contents: read
@@ -23,7 +24,7 @@ concurrency:
 
 jobs:
   send-games:
-    name: "Upload up to 4 games in parallel"
+    name: "Download and upload games in parallel"
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
