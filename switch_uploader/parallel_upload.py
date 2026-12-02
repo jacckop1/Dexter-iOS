@@ -5,6 +5,7 @@ Signed URLs are loaded from the temporary download manifest.
 No thumbnail, same caption and filename convention as the previous uploader.
 """
 import asyncio
+import json
 import os
 import shutil
 import tempfile
@@ -41,7 +42,10 @@ BATCHES = {"batch_1": slice(0, 4), "batch_2": slice(4, 8), "batch_3": slice(8, 1
 SINGLE_BATCH = "single_sidekit"
 SINGLE_URL = "https://sidekit.pro/api/app-library/signed/f681a84c-e335-49e6-b766-4c10d844f0a7"
 SINGLE_NAME = "SideKit download"
-MOBILE_TITLES = {"Call of Duty", "PUBG MOBILE", SINGLE_NAME}
+ALTURATH_BATCH = "single_alturath"
+ALTURATH_NAME = "Alturath download"
+SINGLE_NAMES = {SINGLE_NAME, ALTURATH_NAME}
+MOBILE_TITLES = {"Call of Duty", "PUBG MOBILE", *SINGLE_NAMES}
 PARALLEL_FILES = 4
 HTTP_CONNECTIONS_PER_FILE = 8
 TG_PARTS_PER_FILE = 6
@@ -58,12 +62,22 @@ def source_expiry(game: Game) -> int:
         return 2**63 - 1
 
 
-def load_batch(raw: str, batch: str) -> list[Game]:
+def load_batch(raw: str, batch: str, alturath_url: str = "") -> list[Game]:
     """Validate exact titles/versions before using signed URLs; don't log them."""
     if batch == SINGLE_BATCH:
         return [Game(SINGLE_NAME, "", SINGLE_URL, "", safe_filename(f"SideKit [ {USER_TAG} ].ipa"))]
+    if batch == ALTURATH_BATCH:
+        url = alturath_url.strip()
+        parsed = urlsplit(url)
+        params = parse_qs(parsed.query)
+        if ((parsed.scheme, parsed.netloc) != ("https", "alturath-store.com")
+                or not parsed.path.startswith("/a/download/") or not parsed.path.removeprefix("/a/download/")
+                or not params.get("e") or not params.get("t")
+                or any(c.isspace() for c in url)):
+            raise RuntimeError("Provide a valid signed Alturath download URL in source_url or ALTURATH_SOURCE_URL")
+        return [Game(ALTURATH_NAME, "", url, "", safe_filename(f"Alturath [ {USER_TAG} ].ipa"))]
     if batch not in BATCHES and batch != "all_batches":
-        raise RuntimeError("Choose batch_1, batch_2, batch_3, batch_4, all_batches, or single_sidekit")
+        raise RuntimeError("Choose batch_1, batch_2, batch_3, batch_4, all_batches, single_sidekit, or single_alturath")
     urls = [line.strip() for line in raw.splitlines() if line.strip()]
     if len(urls) != len(MANIFEST) or len(set(urls)) != len(MANIFEST):
         raise RuntimeError("temporary_urls.txt must contain all 15 distinct URLs, one per line")
@@ -120,7 +134,7 @@ async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lo
             out = Path(folder) / filename
             async with download_limit:
                 print(f"[{label}] START: {game.filename}", flush=True)
-                if game.name == SINGLE_NAME:
+                if game.name in SINGLE_NAMES:
                     # This selection contains only one file; there cannot be
                     # competing disk reservations. Support non-Range sources.
                     size = await asyncio.to_thread(download_single, game.url, out,
@@ -139,7 +153,7 @@ async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lo
                 with out.open("rb") as f:
                     if f.read(4) not in (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08"):
                         raise RuntimeError("Downloaded file is not a ZIP/IPA")
-                if game.name == SINGLE_NAME:
+                if game.name in SINGLE_NAMES:
                     filename = await asyncio.to_thread(ipa_filename, out, filename)
                     if filename != out.name:
                         renamed = out.with_name(filename)
@@ -187,8 +201,18 @@ async def run_batch(client, games: list[Game], base: Path) -> list[bool]:
 async def main():
     # Validate all configuration before opening a session.
     batch = os.getenv("GAME_BATCH", "")
-    raw = "" if batch == SINGLE_BATCH else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
-    games = load_batch(raw, batch)
+    raw = "" if batch in (SINGLE_BATCH, ALTURATH_BATCH) else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
+    source = ""
+    if batch == ALTURATH_BATCH:
+        source = os.getenv("ALTURATH_SOURCE_URL", "").strip()
+        # Read the optional manual input without interpolating it into shell commands
+        # or exposing it in a workflow step's visible environment listing.
+        event = os.getenv("GITHUB_EVENT_PATH")
+        if event:
+            source = json.loads(Path(event).read_text(encoding="utf-8")).get("inputs", {}).get("source_url", "").strip() or source
+        if source and not any(c.isspace() for c in source) and os.getenv("GITHUB_ACTIONS") == "true":
+            print("::add-mask::" + source.replace("%", "%25"), flush=True)
+    games = load_batch(raw, batch, source)
     client = TelegramClient(StringSession(required_env("TG_STRING_SESSION")),
                             int(required_env("TG_API_ID")), required_env("TG_API_HASH"),
                             connection_retries=10, request_retries=8, auto_reconnect=True, timeout=30)

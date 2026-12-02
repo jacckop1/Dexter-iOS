@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       batch:
-        description: "single_sidekit downloads only the newly supplied IPA; other choices unchanged"
+        description: "single_alturath or single_sidekit downloads one IPA; other choices unchanged"
         required: true
-        default: single_sidekit
+        default: single_alturath
         type: choice
         options:
           - batch_1
@@ -15,7 +15,12 @@ on:
           - batch_3
           - batch_4
           - single_sidekit
+          - single_alturath
           - all_batches
+      source_url:
+        description: "For single_alturath only: direct signed Alturath link (or use ALTURATH_SOURCE_URL secret)"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -34,6 +39,7 @@ jobs:
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
       TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
       GAME_BATCH: ${{ inputs.batch }}
+      ALTURATH_SOURCE_URL: ${{ secrets.ALTURATH_SOURCE_URL }}
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Checkout

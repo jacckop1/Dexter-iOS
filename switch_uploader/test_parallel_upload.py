@@ -116,3 +116,32 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(games), 1)
         self.assertTrue(games[0].url.startswith("https://sidekit.pro/api/app-library/signed/"))
         self.assertTrue(games[0].filename.endswith(" [ @iKiraPlus ].ipa"))
+
+    def test_alturath_is_independent_of_old_manifest(self):
+        source = "https://alturath-store.com/a/download/example?e=12345&t=test"
+        games = load_batch("", "single_alturath", source)
+        self.assertEqual(len(games), 1)
+        self.assertEqual(games[0].url, source)
+        self.assertTrue(games[0].filename.endswith(" [ @iKiraPlus ].ipa"))
+        self.assertEqual(len(load_batch(fake_urls(), "all_batches", source)), 15)
+        for invalid in ("", "https://example.invalid/a/download/a?e=1&t=x", "https://alturath-store.com/a/download/a?e=1"):
+            with self.assertRaises(RuntimeError):
+                load_batch("", "single_alturath", invalid)
+
+    async def test_alturath_reads_real_name_and_sends_without_caption(self):
+        import plistlib
+        import zipfile
+        game = load_batch("", "single_alturath", "https://alturath-store.com/a/download/example?e=123&t=test")[0]
+        client = AsyncMock()
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            def fake_download(url, output, available, **kwargs):
+                with zipfile.ZipFile(output, "w") as archive:
+                    archive.writestr("Payload/Test.app/Info.plist", plistlib.dumps({
+                        "CFBundleDisplayName": "Test App", "CFBundleShortVersionString": "2.3.4"}))
+                return output.stat().st_size
+            send = AsyncMock(return_value=object())
+            with patch("parallel_upload.download_single", side_effect=fake_download), patch("parallel_upload.send_game_document", new=send):
+                self.assertTrue(await process_game(client, game, 1, DiskBudget(base), asyncio.Lock(), base, asyncio.Semaphore(1), asyncio.Semaphore(1)))
+            self.assertEqual(send.await_args.args[2], "Test App - 2.3.4 [ @iKiraPlus ].ipa")
+            self.assertEqual(send.await_args.kwargs, {"caption": ""})
