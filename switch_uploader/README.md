@@ -7,7 +7,8 @@ legacy source diagnostics; it is not used by the new upload workflow.
 - `batch_1`: Tears of the Kingdom, HunterX, SNIPER WARRIOR ELITE, Silver Axe.
 - `batch_2`: The Rogue Prince of Persia, Critical Strike Shooter: SWAT Rescue Missions, Sacre Bleu, FPS Bullet Storm.
 - `batch_3`: Hadean Tactics, Stolen Realm, Super Mario Galaxy 2.
-- `batch_4` (default): Call of Duty and three PUBG MOBILE 4.7.0 variants, all four in parallel. PUBG files receive distinct numeric suffixes because the source names are identical.
+- `batch_4`: Call of Duty and three PUBG MOBILE 4.7.0 variants, all four in parallel. PUBG files receive distinct numeric suffixes because the source names are identical.
+- `single_sidekit` (default): only the newly supplied SideKit IPA, independent of the expired game manifest. Reads the real app name/version from the IPA and omits the Switch caption. Supports single-stream fallback when the source ignores HTTP Range.
 - `all_batches`: all 15 games, earliest signed URL expiry first.
 
 Temporary signed source URLs are in `switch_uploader/temporary_urls.txt`, in

@@ -18,6 +18,7 @@ from telethon.sessions import StringSession
 from upload import Game, USER_TAG, safe_filename, required_env, inspect_remote, send_game_document
 from fast_download import fast_download
 from resilient_transfer import upload_big_parts
+from single_download import download_single, ipa_filename
 
 MANIFEST = (
     ("Tears of the Kingdom", "1.0"),
@@ -37,7 +38,10 @@ MANIFEST = (
     ("PUBG MOBILE", "4.7.0"),
 )
 BATCHES = {"batch_1": slice(0, 4), "batch_2": slice(4, 8), "batch_3": slice(8, 11), "batch_4": slice(11, 15)}
-MOBILE_TITLES = {"Call of Duty", "PUBG MOBILE"}
+SINGLE_BATCH = "single_sidekit"
+SINGLE_URL = "https://sidekit.pro/api/app-library/signed/f681a84c-e335-49e6-b766-4c10d844f0a7"
+SINGLE_NAME = "SideKit download"
+MOBILE_TITLES = {"Call of Duty", "PUBG MOBILE", SINGLE_NAME}
 PARALLEL_FILES = 4
 HTTP_CONNECTIONS_PER_FILE = 8
 TG_PARTS_PER_FILE = 6
@@ -56,8 +60,10 @@ def source_expiry(game: Game) -> int:
 
 def load_batch(raw: str, batch: str) -> list[Game]:
     """Validate exact titles/versions before using signed URLs; don't log them."""
+    if batch == SINGLE_BATCH:
+        return [Game(SINGLE_NAME, "", SINGLE_URL, "", safe_filename(f"SideKit [ {USER_TAG} ].ipa"))]
     if batch not in BATCHES and batch != "all_batches":
-        raise RuntimeError("Choose batch_1, batch_2, batch_3, batch_4, or all_batches")
+        raise RuntimeError("Choose batch_1, batch_2, batch_3, batch_4, all_batches, or single_sidekit")
     urls = [line.strip() for line in raw.splitlines() if line.strip()]
     if len(urls) != len(MANIFEST) or len(set(urls)) != len(MANIFEST):
         raise RuntimeError("temporary_urls.txt must contain all 15 distinct URLs, one per line")
@@ -110,38 +116,53 @@ async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lo
     reserved = 0
     try:
         with tempfile.TemporaryDirectory(prefix=f"{label}-", dir=base) as folder:
-            out = Path(folder) / game.filename
+            filename = game.filename
+            out = Path(folder) / filename
             async with download_limit:
                 print(f"[{label}] START: {game.filename}", flush=True)
-                size = await asyncio.to_thread(probe, game.url)
-                print(f"[{label}] HTTP Range confirmed: {size:,} bytes", flush=True)
-                await disk.acquire(size)
-                reserved = size
-                await asyncio.to_thread(fast_download, game.url, out, size,
-                                        label=label, connections=HTTP_CONNECTIONS_PER_FILE,
-                                        block_size=32 * 1024 * 1024, idle_seconds=22)
+                if game.name == SINGLE_NAME:
+                    # This selection contains only one file; there cannot be
+                    # competing disk reservations. Support non-Range sources.
+                    size = await asyncio.to_thread(download_single, game.url, out,
+                                                   disk.capacity, label=label,
+                                                   connections=HTTP_CONNECTIONS_PER_FILE)
+                else:
+                    size = await asyncio.to_thread(probe, game.url)
+                    print(f"[{label}] HTTP Range confirmed: {size:,} bytes", flush=True)
+                    await disk.acquire(size)
+                    reserved = size
+                    await asyncio.to_thread(fast_download, game.url, out, size,
+                                            label=label, connections=HTTP_CONNECTIONS_PER_FILE,
+                                            block_size=32 * 1024 * 1024, idle_seconds=22)
                 if out.stat().st_size != size:
                     raise RuntimeError("Downloaded size mismatch")
                 with out.open("rb") as f:
                     if f.read(4) not in (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08"):
                         raise RuntimeError("Downloaded file is not a ZIP/IPA")
+                if game.name == SINGLE_NAME:
+                    filename = await asyncio.to_thread(ipa_filename, out, filename)
+                    if filename != out.name:
+                        renamed = out.with_name(filename)
+                        out.rename(renamed)
+                        out = renamed
+                    print(f"[{label}] IPA name: {filename}", flush=True)
                 print(f"[{label}] Download verified; ready to upload", flush=True)
             # Release the download slot immediately so the next expiring URL
             # can begin while this file is sending to Telegram.
             async with upload_limit:
                 print(f"[{label}] Uploading to Telegram", flush=True)
                 if size <= 10 * 1024 * 1024:
-                    uploaded = await client.upload_file(str(out), file_name=game.filename)
+                    uploaded = await client.upload_file(str(out), file_name=filename)
                 else:
                     uploaded = await upload_big_parts(client, out, concurrency=TG_PARTS_PER_FILE, label=label)
                 async with send_lock:
                     if game.name in MOBILE_TITLES:
-                        msg = await send_game_document(client, uploaded, game.filename, caption="")
+                        msg = await send_game_document(client, uploaded, filename, caption="")
                     else:
-                        msg = await send_game_document(client, uploaded, game.filename)
+                        msg = await send_game_document(client, uploaded, filename)
                 if not msg:
                     raise RuntimeError("Telegram did not acknowledge delivery")
-                print(f"[{label}] SUCCESS: {game.filename}", flush=True)
+                print(f"[{label}] SUCCESS: {filename}", flush=True)
         return True
     except Exception as exc:
         detail = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
@@ -166,7 +187,8 @@ async def run_batch(client, games: list[Game], base: Path) -> list[bool]:
 async def main():
     # Validate all configuration before opening a session.
     batch = os.getenv("GAME_BATCH", "")
-    games = load_batch(Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8"), batch)
+    raw = "" if batch == SINGLE_BATCH else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
+    games = load_batch(raw, batch)
     client = TelegramClient(StringSession(required_env("TG_STRING_SESSION")),
                             int(required_env("TG_API_ID")), required_env("TG_API_HASH"),
                             connection_retries=10, request_retries=8, auto_reconnect=True, timeout=30)

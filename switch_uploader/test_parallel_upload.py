@@ -109,3 +109,10 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
             with patch("parallel_upload.probe", return_value=4), patch("parallel_upload.fast_download", side_effect=fake_download), patch("parallel_upload.send_game_document", new=send):
                 self.assertTrue(await process_game(client, game, 1, DiskBudget(base), asyncio.Lock(), base, asyncio.Semaphore(1), asyncio.Semaphore(1)))
             self.assertEqual(send.await_args.kwargs, {"caption": ""})
+
+
+    def test_sidekit_is_independent_of_old_manifest(self):
+        games = load_batch("", "single_sidekit")
+        self.assertEqual(len(games), 1)
+        self.assertTrue(games[0].url.startswith("https://sidekit.pro/api/app-library/signed/"))
+        self.assertTrue(games[0].filename.endswith(" [ @iKiraPlus ].ipa"))
