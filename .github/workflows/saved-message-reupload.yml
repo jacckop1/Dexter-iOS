@@ -1,0 +1,56 @@
+name: Reupload one saved Telegram document
+run-name: Reupload saved document with thumbnail
+on:
+  push:
+    branches: [saved-message-reupload]
+    paths:
+      - '.github/workflows/saved-message-reupload.yml'
+  workflow_dispatch:
+    inputs:
+      source_filename:
+        description: 'Exact original IPA filename in Saved Messages'
+        required: true
+        type: string
+      source_size:
+        description: 'Exact original byte count'
+        required: true
+        type: string
+      new_filename:
+        description: 'New document filename'
+        required: true
+        type: string
+      app_store_id:
+        description: 'Optional App Store ID for icon fallback'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: telegram-saved-message-reupload
+  cancel-in-progress: false
+jobs:
+  reupload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
+      SOURCE_FILENAME: 'PUBG MOBILE - 4.7.0 [ @iKiraPlus ].ipa'
+      SOURCE_SIZE: '3741845711'
+      NEW_FILENAME: 'Pubg GL Hack - 4.7.0 [ @iKiraPlus ].ipa'
+      THUMBNAIL_PATH: 'switch_uploader/pubg-thumb.jpg'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install requirements
+        run: python -m pip install -r switch_uploader/requirements.txt
+      - name: Test document matching and thumbnail
+        run: python -m unittest discover -s switch_uploader -p 'test_saved_reupload.py' -v
+      - name: Retrieve original and send a new document
+        run: python switch_uploader/saved_reupload.py
