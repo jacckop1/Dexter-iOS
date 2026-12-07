@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       batch:
-        description: "single_alturath or single_sidekit(_2) downloads one IPA; other choices unchanged"
+        description: "single_alturath or single_sidekit(_2/_3) downloads one IPA; other choices unchanged"
         required: true
         default: single_alturath
         type: choice
@@ -16,10 +16,11 @@ on:
           - batch_4
           - single_sidekit
           - single_sidekit_2
+          - single_sidekit_3
           - single_alturath
           - all_batches
       source_url:
-        description: "For single_sidekit_2 or single_alturath: signed download URL; other batches ignore it"
+        description: "For single_sidekit_2, single_sidekit_3 or single_alturath: signed download URL; other batches ignore it"
         required: false
         type: string
 
@@ -27,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ inputs.batch == 'single_sidekit_2' && 'telegram-premium-sidekit-extra' || 'telegram-premium-one-off-switch' }}
+  group: ${{ inputs.batch == 'single_sidekit_3' && 'telegram-premium-sidekit-third' || inputs.batch == 'single_sidekit_2' && 'telegram-premium-sidekit-extra' || 'telegram-premium-one-off-switch' }}
   cancel-in-progress: false
 
 jobs:
