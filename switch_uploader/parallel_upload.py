@@ -7,6 +7,7 @@ No thumbnail, same caption and filename convention as the previous uploader.
 import asyncio
 import json
 import os
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -40,6 +41,7 @@ MANIFEST = (
 )
 BATCHES = {"batch_1": slice(0, 4), "batch_2": slice(4, 8), "batch_3": slice(8, 11), "batch_4": slice(11, 15)}
 SINGLE_BATCH = "single_sidekit"
+SIDEKIT_EXTRA_BATCH = "single_sidekit_2"
 SINGLE_URL = "https://sidekit.pro/api/app-library/signed/f681a84c-e335-49e6-b766-4c10d844f0a7"
 SINGLE_NAME = "SideKit download"
 ALTURATH_BATCH = "single_alturath"
@@ -66,6 +68,11 @@ def load_batch(raw: str, batch: str, alturath_url: str = "") -> list[Game]:
     """Validate exact titles/versions before using signed URLs; don't log them."""
     if batch == SINGLE_BATCH:
         return [Game(SINGLE_NAME, "", SINGLE_URL, "", safe_filename(f"SideKit [ {USER_TAG} ].ipa"))]
+    if batch == SIDEKIT_EXTRA_BATCH:
+        url = alturath_url.strip()
+        if not re.fullmatch(r"https://sidekit\.pro/api/app-library/signed/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", url):
+            raise RuntimeError("Provide a valid signed SideKit URL in source_url")
+        return [Game(SINGLE_NAME, "", url, "", safe_filename(f"SideKit [ {USER_TAG} ].ipa"))]
     if batch == ALTURATH_BATCH:
         url = alturath_url.strip()
         parsed = urlsplit(url)
@@ -77,7 +84,7 @@ def load_batch(raw: str, batch: str, alturath_url: str = "") -> list[Game]:
             raise RuntimeError("Provide a valid signed Alturath download URL in source_url or ALTURATH_SOURCE_URL")
         return [Game(ALTURATH_NAME, "", url, "", safe_filename(f"Alturath [ {USER_TAG} ].ipa"))]
     if batch not in BATCHES and batch != "all_batches":
-        raise RuntimeError("Choose batch_1, batch_2, batch_3, batch_4, all_batches, single_sidekit, or single_alturath")
+        raise RuntimeError("Choose batch_1, batch_2, batch_3, batch_4, all_batches, single_sidekit, single_sidekit_2, or single_alturath")
     urls = [line.strip() for line in raw.splitlines() if line.strip()]
     if len(urls) != len(MANIFEST) or len(set(urls)) != len(MANIFEST):
         raise RuntimeError("temporary_urls.txt must contain all 15 distinct URLs, one per line")
@@ -201,10 +208,10 @@ async def run_batch(client, games: list[Game], base: Path) -> list[bool]:
 async def main():
     # Validate all configuration before opening a session.
     batch = os.getenv("GAME_BATCH", "")
-    raw = "" if batch in (SINGLE_BATCH, ALTURATH_BATCH) else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
+    raw = "" if batch in (SINGLE_BATCH, SIDEKIT_EXTRA_BATCH, ALTURATH_BATCH) else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
     source = ""
-    if batch == ALTURATH_BATCH:
-        source = os.getenv("ALTURATH_SOURCE_URL", "").strip()
+    if batch in (ALTURATH_BATCH, SIDEKIT_EXTRA_BATCH):
+        source = os.getenv("ALTURATH_SOURCE_URL", "").strip() if batch == ALTURATH_BATCH else ""
         # Read the optional manual input without interpolating it into shell commands
         # or exposing it in a workflow step's visible environment listing.
         event = os.getenv("GITHUB_EVENT_PATH")

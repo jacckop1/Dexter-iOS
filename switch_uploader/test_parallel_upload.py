@@ -117,6 +117,17 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(games[0].url.startswith("https://sidekit.pro/api/app-library/signed/"))
         self.assertTrue(games[0].filename.endswith(" [ @iKiraPlus ].ipa"))
 
+    def test_second_sidekit_is_independent_of_old_manifest(self):
+        source = "https://sidekit.pro/api/app-library/signed/12345678-1234-1234-1234-123456789abc"
+        games = load_batch("", "single_sidekit_2", source)
+        self.assertEqual(len(games), 1)
+        self.assertEqual(games[0].url, source)
+        self.assertNotEqual(load_batch("", "single_sidekit")[0].url, source)
+        self.assertEqual(len(load_batch(fake_urls(), "all_batches", source)), 15)
+        for invalid in ("", "https://example.invalid/abc", "https://sidekit.pro/api/app-library/signed/not-a-uuid"):
+            with self.assertRaises(RuntimeError):
+                load_batch("", "single_sidekit_2", invalid)
+
     def test_alturath_is_independent_of_old_manifest(self):
         source = "https://alturath-store.com/a/download/example?e=12345&t=test"
         games = load_batch("", "single_alturath", source)
