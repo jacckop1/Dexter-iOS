@@ -1,0 +1,292 @@
+name: Library size scan (HEAD only)
+on:
+  push:
+    branches: [size-scan]
+    paths:
+      - size-scan/deb-request.txt
+permissions: {}
+concurrency:
+  group: metadata-size-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: size-scan
+    steps:
+      - name: Check metadata and fill missing library sizes
+        env:
+          JOM_TOKEN: ${{ secrets.JOM_TOKEN }}
+          JOM_REPO: ${{ secrets.JOM_REPO }}
+          JOM_REF: ${{ secrets.JOM_REF }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import concurrent.futures
+          import http.client
+          import ipaddress
+          import json
+          import os
+          import re
+          import time
+          import urllib.parse
+          
+          DECODER = json.JSONDecoder()
+          REDIRECTS = {301, 302, 303, 307, 308}
+          BINARY_TYPES = {
+              "application/octet-stream", "binary/octet-stream", "application/zip",
+              "application/x-zip-compressed", "application/x-itunes-ipa",
+              "application/x-ios-app", "application/x-apple-diskimage",
+              "application/vnd.apple.ipa", "application/x-ipa",
+              "application/x-mach-binary", "application/vnd.debian.binary-package",
+              "application/x-debian-package", "application/x-sharedlib",
+              "application/x-mach-o", "application/x-dylib", "application/x-apple-binary",
+          }
+          TOKEN = os.environ.get("JOM_TOKEN", "")
+          REPO = os.environ.get("JOM_REPO", "")
+          REF = os.environ.get("JOM_REF", "") or "main"
+          FILE = "deb.json"
+          
+          class ScanError(Exception):
+              pass
+          
+          def github(method, path, payload=None, accept="application/vnd.github+json"):
+              # Never forward the credential to download hosts or follow redirects.
+              conn = http.client.HTTPSConnection("api.github.com", timeout=30)
+              try:
+                  headers = {"Authorization": "Bearer " + TOKEN,
+                             "Accept": accept,
+                             "User-Agent": "metadata-size-scan",
+                             "X-GitHub-Api-Version": "2022-11-28"}
+                  body = None
+                  if payload is not None:
+                      headers["Content-Type"] = "application/json"
+                      body = json.dumps(payload).encode("utf-8")
+                  conn.request(method, path, body=body, headers=headers)
+                  response = conn.getresponse()
+                  if not 200 <= response.status < 300:
+                      raise ScanError("Source API returned HTTP " + str(response.status))
+                  return json.loads(response.read())
+              finally:
+                  conn.close()
+          
+          def probe(url):
+              # All requests to application URLs, including redirects, are HEAD.
+              # No GET, Range, body reads, retries, or token on download requests.
+              deadline = time.monotonic() + 15
+              try:
+                  for _ in range(5):
+                      u = urllib.parse.urlsplit(url)
+                      if u.scheme not in {"https", "http"} or not u.hostname or u.username or u.password:
+                          return None
+                      host = u.hostname.lower()
+                      if host == "localhost" or host.endswith((".localhost", ".local")):
+                          return None
+                      try:
+                          if not ipaddress.ip_address(host).is_global:
+                              return None
+                      except ValueError:
+                          pass
+                      remaining = deadline - time.monotonic()
+                      if remaining <= 0:
+                          return None
+                      cls = http.client.HTTPSConnection if u.scheme == "https" else http.client.HTTPConnection
+                      conn = cls(u.hostname, u.port, timeout=min(7, remaining))
+                      try:
+                          path = urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=-._~")
+                          if u.query:
+                              path += "?" + urllib.parse.quote(u.query, safe="/%?:@!$&'()*+,;=-._~[]")
+                          conn.request("HEAD", path, headers={
+                              "Accept-Encoding": "identity",
+                              "User-Agent": "Mozilla/5.0 MetadataSizeCheck",
+                          })
+                          response = conn.getresponse()
+                          status = response.status
+                          headers = response.headers
+                          # Do not call response.read(), even if the server ignores HEAD.
+                      finally:
+                          conn.close()
+                      if status in REDIRECTS:
+                          location = headers.get("Location")
+                          if not location:
+                              return None
+                          url = urllib.parse.urljoin(url, location)
+                          continue
+                      if status != 200:
+                          return None
+                      if headers.get("Content-Encoding", "identity").strip().lower() not in {"", "identity"}:
+                          return None
+                      mime = headers.get("Content-Type", "").split(";")[0].strip().lower()
+                      if mime.startswith("text/") or any(x in mime for x in ("html", "json", "xml", "image/", "audio/", "video/")):
+                          return None
+                      disposition = headers.get("Content-Disposition", "").lower()
+                      ipa_name = urllib.parse.unquote(u.path).lower().endswith((".dylib", ".deb", ".zip")) or any(ext in disposition for ext in (".dylib", ".deb", ".zip"))
+                      if mime not in BINARY_TYPES and not ipa_name:
+                          return None
+                      values = headers.get_all("Content-Length") or []
+                      if len(values) != 1 or not re.fullmatch(r"[0-9]+", values[0].strip()):
+                          return None
+                      n = int(values[0])
+                      return n if n > 0 else None
+              except (OSError, ValueError, http.client.HTTPException):
+                  return None
+              return None
+          
+          def missing(value):
+              if value is None or value == 0:
+                  return True
+              if isinstance(value, str):
+                  v = value.strip().lower()
+                  return v in {"", "-", "--", "—", "unknown", "n/a", "null", "غير معروف", "غير محدد"} or bool(re.fullmatch(r"0(?:\.0+)?\s*(?:[kmgt]?i?b|bytes?)?", v))
+              return False
+          
+          def display_size(n):
+              mb = n / 1024**2
+              if mb >= 0.05:
+                  return f"{mb:.1f}" + " MB"
+              return f"{mb:.6f}".rstrip("0").rstrip(".") + " MB"
+          
+          def skip_ws(text, pos):
+              while pos < len(text) and text[pos] in " \r\n\t":
+                  pos += 1
+              return pos
+          
+          def object_fields(text, pos):
+              pos = skip_ws(text, pos)
+              if text[pos] != "{":
+                  raise ScanError("Unexpected source format.")
+              pos = skip_ws(text, pos + 1)
+              fields = []
+              if text[pos] == "}":
+                  return fields
+              while True:
+                  key, end_key = DECODER.raw_decode(text, pos)
+                  colon = skip_ws(text, end_key)
+                  if text[colon] != ":":
+                      raise ScanError("Unexpected source format.")
+                  start = skip_ws(text, colon + 1)
+                  value, end = DECODER.raw_decode(text, start)
+                  fields.append((key, value, start, end, pos))
+                  pos = skip_ws(text, end)
+                  if text[pos] == "}":
+                      return fields
+                  if text[pos] != ",":
+                      raise ScanError("Unexpected source format.")
+                  pos = skip_ws(text, pos + 1)
+          
+          def array_items(text, start):
+              pos = skip_ws(text, start)
+              if text[pos] != "[":
+                  raise ScanError("Unexpected apps format.")
+              pos = skip_ws(text, pos + 1)
+              while text[pos] != "]":
+                  value, end = DECODER.raw_decode(text, pos)
+                  yield value, pos, end
+                  pos = skip_ws(text, end)
+                  if text[pos] == "]":
+                      break
+                  if text[pos] != ",":
+                      raise ScanError("Unexpected apps format.")
+                  pos = skip_ws(text, pos + 1)
+          
+          def candidates_and_patches(raw, results=None):
+              root = object_fields(raw, 0)
+              arrays = [f for f in root if f[0] == "apps" and isinstance(f[1], list)]
+              if len(arrays) != 1:
+                  raise ScanError("No unique apps array found.")
+              targets = []
+              patches = []
+              for app, start, end in array_items(raw, arrays[0][2]):
+                  if not isinstance(app, dict) or not missing(app.get("size")):
+                      continue
+                  url = app.get("ipaUrl")
+                  if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+                      continue
+                  url = url.strip()
+                  targets.append(url)
+                  if results is None or not results.get(url):
+                      continue
+                  fields = object_fields(raw, start)
+                  size_fields = [f for f in fields if f[0] == "size"]
+                  new = json.dumps(display_size(results[url]), ensure_ascii=False)
+                  if len(size_fields) > 1:
+                      continue
+                  if size_fields:
+                      f = size_fields[0]
+                      patches.append((f[2], f[3], new))
+                  else:
+                      if not fields:
+                          continue
+                      last_end = fields[-1][3]
+                      first_key = fields[0][4]
+                      gap = raw[start + 1:first_key]
+                      separator = gap if "\n" in gap else " "
+                      patches.append((last_end, last_end, "," + separator + '"size": ' + new))
+              return targets, patches
+          
+          def run():
+              if not TOKEN or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", REPO):
+                  print("Configure the protected environment credentials before scanning.")
+                  return
+              file_path = urllib.parse.quote(FILE, safe="/")
+              endpoint = "/repos/" + REPO + "/contents/" + file_path
+              meta = github("GET", endpoint + "?ref=" + urllib.parse.quote(REF, safe=""), accept="application/vnd.github.object+json")
+              sha = meta.get("sha", "")
+              if not re.fullmatch(r"[0-9a-f]{40}", sha) or meta.get("type") != "file":
+                  raise ScanError("Source must be a regular JSON file.")
+              blob = github("GET", "/repos/" + REPO + "/git/blobs/" + sha)
+              if blob.get("encoding") != "base64":
+                  raise ScanError("Unexpected source encoding.")
+              raw = base64.b64decode(blob["content"]).decode("utf-8")
+              before = json.loads(raw)
+              targets, _ = candidates_and_patches(raw)
+              unique = list(dict.fromkeys(targets))
+              if not unique:
+                  print("No eligible missing sizes.")
+                  return
+              with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+                  results = dict(zip(unique, pool.map(probe, unique)))
+              _, patches = candidates_and_patches(raw, results)
+              if not patches:
+                  print("No trustworthy sizes found; no file changed.")
+                  return
+              revised = raw
+              for start, end, value in sorted(patches, reverse=True):
+                  revised = revised[:start] + value + revised[end:]
+              after = json.loads(revised)
+              if len(before["apps"]) != len(after["apps"]):
+                  raise ScanError("Validation failed.")
+              changed = 0
+              for old, new in zip(before["apps"], after["apps"]):
+                  if old == new:
+                      continue
+                  if not isinstance(old, dict) or not isinstance(new, dict) or not missing(old.get("size")):
+                      raise ScanError("Validation failed.")
+                  if {k: v for k, v in old.items() if k != "size"} != {k: v for k, v in new.items() if k != "size"}:
+                      raise ScanError("Validation failed.")
+                  if not isinstance(new.get("size"), str) or missing(new["size"]):
+                      raise ScanError("Validation failed.")
+                  changed += 1
+              if changed != len(patches) or {k: v for k, v in before.items() if k != "apps"} != {k: v for k, v in after.items() if k != "apps"}:
+                  raise ScanError("Validation failed.")
+              # Expected content SHA prevents overwriting concurrent edits.
+              github("PUT", endpoint, {
+                  "message": "Fill verified missing library sizes (HEAD only)",
+                  "content": base64.b64encode(revised.encode("utf-8")).decode("ascii"),
+                  "sha": sha,
+                  "branch": REF,
+              })
+              # Public Actions logs must never contain source URLs, names, or file contents.
+              print("Scan completed. Verified sizes written to the source repository.")
+              print(f"Updated: {changed}; unresolved eligible entries: {len(targets) - changed}.")
+          
+          if __name__ == "__main__":
+              try:
+                  run()
+              except ScanError as error:
+                  print(str(error))
+                  raise SystemExit(1)
+              except Exception:
+                  print("Scan failed without exposing source details. Check credentials or source format.")
+                  raise SystemExit(1)
+          PY
