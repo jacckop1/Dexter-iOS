@@ -1,0 +1,209 @@
+{
+  "source": "ikiraplus/store/jom.json",
+  "sourceBlob": "bebe7987d73d968822bd90d99ecbd2bd1bded810",
+  "total": 24,
+  "batches": {
+    "psp_ps1_batch_1": [
+      {
+        "name": "Tekken 3",
+        "bundleId": "com.ikiraplus-ps1.tekken3",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/tekken3_v1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLUS/004/SLUS-00402.jpg"
+      },
+      {
+        "name": "Pepsiman",
+        "bundleId": "com.ikiraplus-ps1.pepsiman",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/pepsiman_1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/J/P/SLPS-01762.jpg"
+      },
+      {
+        "name": "Crash Bash",
+        "bundleId": "com.ikiraplus-ps1.crashbash",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/crash-bash_1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/U/C/SCUS-94570.jpg"
+      },
+      {
+        "name": "Winning Eleven 2002",
+        "bundleId": "com.ikiraplus-ps1.winningeleven2002",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/winning-eleven-2002-v1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/J/W/SLPM-87056.jpg"
+      },
+      {
+        "name": "Fighting Force",
+        "bundleId": "com.ikiraplus-ps1.fightingforce",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/fighting-force-1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLUS/004/SLUS-00433.jpg"
+      }
+    ],
+    "psp_ps1_batch_2": [
+      {
+        "name": "Disney's Aladdin in Nasira's Revenge",
+        "bundleId": "com.ikiraplus-ps1.disneysaladdininnasirasrevenge",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/aladdin-1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/P/D/SCES-03000.jpg"
+      },
+      {
+        "name": "Crash Bandicoot",
+        "bundleId": "com.ikiraplus-ps1.crashbandicoot",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/crash-bandicoot_1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SCUS-94900.jpg"
+      },
+      {
+        "name": "Driver 2",
+        "bundleId": "com.ikiraplus-ps1.driver2",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/driver-2-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLUS/013/SLUS-01318.jpg"
+      },
+      {
+        "name": "Medal Of Honor",
+        "bundleId": "com.ikiraplus-ps1.medalofhonor",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/medal-of-honor-1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/P/M/SLES-02471.jpg"
+      },
+      {
+        "name": "Wwf Smackdown 2",
+        "bundleId": "com.ikiraplus-ps1.wwfsmackdown2knowyourrole",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/wwf-smackdown-2-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLUS/012/SLUS-01234.jpg"
+      }
+    ],
+    "psp_ps1_batch_3": [
+      {
+        "name": "Resident Evil 2 Lion",
+        "bundleId": "com.ikiraplus-ps1.residentevil2",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/resident-evil-2-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLES/009/SLES-00972.jpg"
+      },
+      {
+        "name": "Tomb Raider",
+        "bundleId": "com.ikiraplus-ps1.tombraider",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/tomb-raider-1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLUS/001/SLUS-00152.jpg"
+      },
+      {
+        "name": "Fifa Street 2",
+        "bundleId": "com.ikiraplus-psp.fifastreet2",
+        "version": "1.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/fifa-street-2-v1.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797014590331.png"
+      },
+      {
+        "name": "Pes 2014",
+        "bundleId": "com.ikiraplus-psp.pes2014",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/pes-2014-v1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797054760900.png"
+      },
+      {
+        "name": "God Of War: Chains of Olympus",
+        "bundleId": "com.ikiraplus-psp.godofwarchainsofolympus",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/god-of-war-chains-of-olympus_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797054867066.png"
+      }
+    ],
+    "psp_ps1_batch_4": [
+      {
+        "name": "God Of War: Ghost of Sparta",
+        "bundleId": "com.ikiraplus-psp.godofwarghostofsparta",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/god-of-war-ghost-of-sparta_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797054924219.png"
+      },
+      {
+        "name": "Mortal Kombat Unchained",
+        "bundleId": "com.ikiraplus-psp.mortalkombatunchained",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/mortal-kombat-unchained_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797055210804.png"
+      },
+      {
+        "name": "Crash of The Titans",
+        "bundleId": "com.ikiraplus-psp.crashofthetitans",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/crash-of-thetitans_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797055333391.png"
+      },
+      {
+        "name": "Pro Evolution Soccer 6",
+        "bundleId": "com.ikiraplus-psp.proevolutionsoccer6",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/pro-evolution-soccer-6-v1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797055407448.png"
+      },
+      {
+        "name": "Fifa 14",
+        "bundleId": "com.ikiraplus-psp.fifa14",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/fifa-14-v1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797055573007.png"
+      }
+    ],
+    "psp_ps1_batch_5": [
+      {
+        "name": "WWE SmackDown vs. Raw 2011",
+        "bundleId": "com.ikiraplus-psp.wwesmackdownvsraw2011",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/wwe-smack-down-vs-raw-2011-v1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797056559484.png"
+      },
+      {
+        "name": "Assassin's Creed: Bloodlines",
+        "bundleId": "com.ikiraplus-psp.assassinscreedbloodlines",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/assassins-creed-bloodlines-1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797058744909.png"
+      },
+      {
+        "name": "Crash Tag Team Racing",
+        "bundleId": "com.ikiraplus-psp.crashtagteamracing",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/crash-tag-team-racing_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797061314264.png"
+      },
+      {
+        "name": "Gta Vice City Stories",
+        "bundleId": "com.ikiraplus-psp.grandtheftautovicecitystories",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/gta-vice-city-stories_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797061522921.png"
+      }
+    ]
+  }
+}
