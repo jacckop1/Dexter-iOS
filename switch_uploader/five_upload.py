@@ -17,7 +17,7 @@ from telethon.sessions import StringSession
 from telethon.tl.types import DocumentAttributeFilename
 
 from parallel_upload import DiskBudget
-from upload import MAX_FILE_BYTES, USER_TAG, required_env
+from upload import MAX_FILE_BYTES, USER_TAG, required_env, safe_filename
 from single_download import download_single, ipa_filename
 from resilient_transfer import upload_big_parts
 
@@ -112,7 +112,14 @@ def fetch_art(http, url, dest):
     return jpeg(raw, dest)
 
 
-def make_thumbnail(ipa, dest, supplied=""):
+def make_thumbnail(ipa, dest, supplied="", prefer_supplied=False):
+    if supplied and prefer_supplied:
+        try:
+            with requests.Session() as http:
+                if fetch_art(http, supplied, dest):
+                    return "catalog artwork"
+        except (requests.RequestException, OSError, ValueError, RuntimeError, Image.DecompressionBombError):
+            pass
     found, bundle = app_icon(ipa, dest)
     if found:
         return "IPA icon"
@@ -141,7 +148,7 @@ def make_thumbnail(ipa, dest, supplied=""):
     raise RuntimeError("No readable IPA icon or matching artwork; provide the optional thumbnail URL")
 
 
-async def process(client, pair, i, root, disk, slots, send_lock):
+async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
     url, art = pair
     label = f"ipa-{i}"
     reserve = min(MAX_FILE_BYTES, disk.capacity)
@@ -162,7 +169,11 @@ async def process(client, pair, i, root, disk, slots, send_lock):
                 if out.stat().st_size != size or not zipfile.is_zipfile(out):
                     raise RuntimeError("Invalid or incomplete IPA")
                 filename = await asyncio.to_thread(ipa_filename, out, f"IPA {i} [ {USER_TAG} ].ipa")
-                method = await asyncio.to_thread(make_thumbnail, out, thumb, art)
+                caption = ""
+                if catalog is not None:
+                    filename = safe_filename(f"{catalog['name']} - {catalog['version']} [ {USER_TAG} ].ipa")
+                    caption = catalog["note"]
+                method = await asyncio.to_thread(make_thumbnail, out, thumb, art, catalog is not None)
                 renamed = out.with_name(filename)
                 if renamed != out:
                     out.rename(renamed)
@@ -174,10 +185,10 @@ async def process(client, pair, i, root, disk, slots, send_lock):
                     uploaded = await upload_big_parts(client, out, concurrency=6, label=label)
                 async with send_lock:
                     msg = await client.send_file("me", uploaded, thumb=str(thumb), force_document=True,
-                                                 mime_type="application/octet-stream", caption="", parse_mode=None,
+                                                 mime_type="application/octet-stream", caption=caption, parse_mode=None,
                                                  attributes=[DocumentAttributeFilename(filename)])
                 doc = getattr(msg, "document", None)
-                if not doc or doc.size != size or not getattr(doc, "thumbs", None):
+                if not doc or doc.size != size or not getattr(doc, "thumbs", None) or (getattr(msg, "raw_text", None) or "") != caption:
                     raise RuntimeError("Telegram delivery/thumbnail not verified; inspect Saved Messages before retry")
                 print(f"[{label}] SUCCESS: file size and thumbnail verified", flush=True)
                 return True
