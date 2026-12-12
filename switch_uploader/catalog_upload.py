@@ -39,7 +39,8 @@ def load_catalog(path=MANIFEST):
 
 async def main():
     batch = required_env("CATALOG_BATCH")
-    batches = load_catalog()
+    manifest = os.getenv("CATALOG_MANIFEST", "").strip()
+    batches = load_catalog(Path(__file__).with_name(manifest)) if manifest else load_catalog()
     if batch not in batches:
         raise RuntimeError("Unknown catalog batch")
     games = batches[batch]

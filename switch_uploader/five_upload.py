@@ -14,7 +14,7 @@ import requests
 from PIL import Image, ImageOps
 from telethon import TelegramClient
 from telethon.sessions import StringSession
-from telethon.tl.types import DocumentAttributeFilename
+from telethon.tl.types import DocumentAttributeFilename, MessageEntityBlockquote, MessageEntityTextUrl
 
 from parallel_upload import DiskBudget
 from upload import MAX_FILE_BYTES, USER_TAG, required_env, safe_filename
@@ -148,6 +148,21 @@ def make_thumbnail(ipa, dest, supplied="", prefer_supplied=False):
     raise RuntimeError("No readable IPA icon or matching artwork; provide the optional thumbnail URL")
 
 
+def certificate_caption(note):
+    """Append a native Telegram blockquote with two clickable text links."""
+    footer = 'Buy a Certificate "Tab Here"\nشراء شهادة سنوية "اضغط هنا"'
+    caption = note.rstrip() + "\n\n" + footer
+    def units(value):
+        return len(value.encode("utf-16-le")) // 2
+    start = units(note.rstrip() + "\n\n")
+    entities = [MessageEntityBlockquote(offset=start, length=units(footer))]
+    for label in ("Tab Here", "اضغط هنا"):
+        entities.append(MessageEntityTextUrl(
+            offset=start + units(footer[:footer.index(label)]),
+            length=units(label), url="https://t.me/iKira18"))
+    return caption, entities
+
+
 async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
     url, art = pair
     label = f"ipa-{i}"
@@ -170,9 +185,13 @@ async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
                     raise RuntimeError("Invalid or incomplete IPA")
                 filename = await asyncio.to_thread(ipa_filename, out, f"IPA {i} [ {USER_TAG} ].ipa")
                 caption = ""
+                formatting = {}
                 if catalog is not None:
                     filename = safe_filename(f"{catalog['name']} - {catalog['version']} [ {USER_TAG} ].ipa")
                     caption = catalog["note"]
+                    if catalog.get("certificate_footer"):
+                        caption, entities = certificate_caption(caption)
+                        formatting["formatting_entities"] = entities
                 method = await asyncio.to_thread(make_thumbnail, out, thumb, art, catalog is not None)
                 renamed = out.with_name(filename)
                 if renamed != out:
@@ -186,7 +205,7 @@ async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
                 async with send_lock:
                     msg = await client.send_file("me", uploaded, thumb=str(thumb), force_document=True,
                                                  mime_type="application/octet-stream", caption=caption, parse_mode=None,
-                                                 attributes=[DocumentAttributeFilename(filename)])
+                                                 attributes=[DocumentAttributeFilename(filename)], **formatting)
                 doc = getattr(msg, "document", None)
                 if not doc or doc.size != size or not getattr(doc, "thumbs", None) or (getattr(msg, "raw_text", None) or "") != caption:
                     raise RuntimeError("Telegram delivery/thumbnail not verified; inspect Saved Messages before retry")

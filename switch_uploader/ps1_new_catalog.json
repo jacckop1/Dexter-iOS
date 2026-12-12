@@ -1,0 +1,148 @@
+{
+  "source": "ikiraplus/store/jom.json",
+  "sourceBlob": "edf5161fc0ba436113175d102d1b69ebb80fa3fa",
+  "total": 15,
+  "batches": {
+    "ps1_new_batch_1": [
+      {
+        "name": "Dragon Ball Gt Final Bout",
+        "bundleId": "com.ikiraplus-ps1.dragonballgtfinalbout",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/dragon-ball-gt-finalbout_1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLUS/004/SLUS-00493.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Tomb Raider 2",
+        "bundleId": "com.ikiraplus-ps1.tombraider2",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/tomb-raider-2-v1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/J/T/SLPS-01200.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Metal Slug X",
+        "bundleId": "com.ikiraplus-ps1.metalslugx",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/metal-slug-x_1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLES/035/SLES-03575.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Mortal Kombat 4",
+        "bundleId": "com.ikiraplus-ps1.mortalkombat4",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/mortal-kombat4-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLUS-00605.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Disney's Tarzan",
+        "bundleId": "com.ikiraplus-ps1.disneystarzan",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/disneys-tarzan_1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SCES-01431.jpg",
+        "certificate_footer": true
+      }
+    ],
+    "ps1_new_batch_2": [
+      {
+        "name": "Jackie Chan Stuntmaster",
+        "bundleId": "com.ikiraplus-ps1.jackiechanstuntmaster",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/jackie-chan-stuntmaster_1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/U/J/SLUS-00684.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Mortal Kombat 3",
+        "bundleId": "com.ikiraplus-ps1.mortalkombat3",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/mortal-kombat-3-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SCUS-94201.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "ISS Pro Evolution",
+        "bundleId": "com.ikiraplus-ps1.issproevolution",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/iss-pro-evolution_1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLES-02424.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Driver",
+        "bundleId": "com.ikiraplus-ps1.driver",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/driver_1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLES-01816.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Tomb Raider 4 The Last Revelation",
+        "bundleId": "com.ikiraplus-ps1.tombraider4thelastrevelation",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/tomb-raider-4-the-last-revelation_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797088027751.png",
+        "certificate_footer": true
+      }
+    ],
+    "ps1_new_batch_3": [
+      {
+        "name": "Tomb Raider 5 Chronicles",
+        "bundleId": "com.ikiraplus-ps1.tombraider5chronicles",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/tomb-raider-5-chronicles_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797088201464.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Destruction Derby 2",
+        "bundleId": "com.ikiraplus-ps1.destructionderby2",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/destructionderby2-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SIPS/600/SIPS-60012.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Spiderman",
+        "bundleId": "com.ikiraplus-ps1.spiderman",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/spiderman_1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLPM-86739.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Tekken 2",
+        "bundleId": "com.ikiraplus-ps1.tekken2",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/tekken-2-v1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/J/T/SLPS-00300.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Need For Speed iii Hot Pursuit",
+        "bundleId": "com.ikiraplus-ps1.needforspeediiihotpursuit",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/need-for-speed-iii-hotpursuit_1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLES/011/SLES-01154.jpg",
+        "certificate_footer": true
+      }
+    ]
+  }
+}
