@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       batch:
-        description: "single_alturath or single_sidekit(_2/_3) downloads one IPA; other choices unchanged"
+        description: "batch_5 or batch_6: five IPA links with thumbnails; single choices unchanged"
         required: true
         default: single_alturath
         type: choice
@@ -14,6 +14,8 @@ on:
           - batch_2
           - batch_3
           - batch_4
+          - batch_5
+          - batch_6
           - single_sidekit
           - single_sidekit_2
           - single_sidekit_3
@@ -21,6 +23,31 @@ on:
           - all_batches
       source_url:
         description: "For single_sidekit_2, single_sidekit_3 or single_alturath: signed download URL; other batches ignore it"
+        required: false
+        type: string
+
+      source_url_1:
+        description: "For batch_5 or batch_6: IPA download link 1 of 5"
+        required: false
+        type: string
+      source_url_2:
+        description: "For batch_5 or batch_6: IPA download link 2 of 5"
+        required: false
+        type: string
+      source_url_3:
+        description: "For batch_5 or batch_6: IPA download link 3 of 5"
+        required: false
+        type: string
+      source_url_4:
+        description: "For batch_5 or batch_6: IPA download link 4 of 5"
+        required: false
+        type: string
+      source_url_5:
+        description: "For batch_5 or batch_6: IPA download link 5 of 5"
+        required: false
+        type: string
+      thumbnail_urls:
+        description: "Optional fallback artwork: JSON array of five URLs or empty strings"
         required: false
         type: string
 
@@ -61,4 +88,9 @@ jobs:
         run: python -m unittest discover -s switch_uploader -p 'test_*.py' -v
 
       - name: Upload chosen batch in parallel
+        if: ${{ inputs.batch != 'batch_5' && inputs.batch != 'batch_6' }}
         run: python switch_uploader/parallel_upload.py
+
+      - name: Download and upload five IPA files with thumbnails
+        if: ${{ inputs.batch == 'batch_5' || inputs.batch == 'batch_6' }}
+        run: python switch_uploader/five_upload.py
