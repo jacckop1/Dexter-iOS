@@ -1,0 +1,15 @@
+name: Stop remaining PSP Telegram uploads
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cancel-psp-dec13-upload.yml'
+permissions: {}
+concurrency:
+  group: telegram-premium-one-off-switch
+  cancel-in-progress: true
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Remaining upload cancelled at owner request; previously sent messages unchanged."
