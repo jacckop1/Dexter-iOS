@@ -1,4 +1,4 @@
-"""Upload the five-game catalog batches using the original store descriptions."""
+"""Upload the catalog batches using the original store descriptions."""
 import asyncio
 import json
 import os
@@ -19,8 +19,8 @@ def load_catalog(path=MANIFEST):
     seen = set()
     links = set()
     for name, games in batches.items():
-        if not 1 <= len(games) <= 5:
-            raise RuntimeError("Each catalog batch must contain 1 to 5 games")
+        if not 1 <= len(games) <= 6:
+            raise RuntimeError("Each catalog batch must contain 1 to 6 games")
         for game in games:
             bundle = game["bundleId"].casefold()
             if not bundle.startswith(("com.ikiraplus-psp.", "com.ikiraplus-ps1.")):

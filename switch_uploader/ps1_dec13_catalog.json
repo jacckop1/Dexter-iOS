@@ -1,0 +1,175 @@
+{
+  "source": "ikiraplus/store/jom.json",
+  "sourceBlob": "218a48d99243916c88b119d80462b47529874679",
+  "total": 18,
+  "batches": {
+    "ps1_dec13_batch_1": [
+      {
+        "name": "Final Fantasy VIII",
+        "bundleId": "com.ikiraplus-ps1.finalfantasyviii",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/final-fantasy-viii_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Final%20Fantasy%20VIII%20(USA)%20(Disc%203).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Crash Bandicoot 2 - Cortex Strikes Back",
+        "bundleId": "com.ikiraplus-ps1.crashbandicoot2cortexstrikesback",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/crash-bandicoot-2-cortex-strikesback_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Crash%20Bandicoot%202%20-%20Cortex%20Strikes%20Back%20(Europe)%20(En%2CFr%2CDe%2CEs%2CIt).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Dino Crisis 2",
+        "bundleId": "com.ikiraplus-ps1.dinocrisis2",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/dinocrisis-2-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Dino%20Crisis%202%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Twisted Metal 2",
+        "bundleId": "com.ikiraplus-ps1.twistedmetal2",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/twisted-metal2-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Twisted%20Metal%202%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Final Fantasy VII",
+        "bundleId": "com.ikiraplus-ps1.finalfantasyvii",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/final-fantasy-vii_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Final%20Fantasy%20VII%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Crash Bandicoot 3 - Warped",
+        "bundleId": "com.ikiraplus-ps1.crashbandicoot3warped",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/crash-bandicoot-3-warped_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Crash%20Bandicoot%203%20-%20Warped%20(Europe%2C%20Australia)%20(En%2CFr%2CDe%2CEs%2CIt).png",
+        "certificate_footer": true
+      }
+    ],
+    "ps1_dec13_batch_2": [
+      {
+        "name": "Road Rash",
+        "bundleId": "com.ikiraplus-ps1.roadrash",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/road-rash_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Road%20Rash%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Silent Hill",
+        "bundleId": "com.ikiraplus-ps1.silenthill",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/silent-hill_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Silent%20Hill%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Final Fantasy IX",
+        "bundleId": "com.ikiraplus-ps1.finalfantasyix",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/final-fantasy-ix_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Final%20Fantasy%20IX%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Contra - Legacy of War",
+        "bundleId": "com.ikiraplus-ps1.contralegacyofwar",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/contra-legacy-of-war_1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLES-00608.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Resident Evil - Director's Cut",
+        "bundleId": "com.ikiraplus-ps1.residentevildirectorscut",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/resident-evil-directorscut_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Resident%20Evil%20-%20Director's%20Cut%20(Germany).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Street Fighter Alpha 3",
+        "bundleId": "com.ikiraplus-ps1.streetfighteralpha3",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/street-fighter-alpha-3-v1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLUS-00821.jpg",
+        "certificate_footer": true
+      }
+    ],
+    "ps1_dec13_batch_3": [
+      {
+        "name": "Twisted Metal 4",
+        "bundleId": "com.ikiraplus-ps1.twistedmetal4",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/twisted-metal-4-v1.0.0",
+        "icon": "https://psxdatacenter.com/images/covers/U/T/SCUS-94560.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "MediEvil II",
+        "bundleId": "com.ikiraplus-ps1.medievilii",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/medievil-ii_1.0.0",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/MediEvil%20II%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Nightmare Creatures II",
+        "bundleId": "com.ikiraplus-ps1.nightmarecreaturesii",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/nightmare-creatures-ii_1.0.0",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLES-02751.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Bomberman - Party Edition",
+        "bundleId": "com.ikiraplus-ps1.bombermanpartyedition",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/bomberman-party-edition_1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLUS/011/SLUS-01189.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Gran Turismo",
+        "bundleId": "com.ikiraplus-ps1.granturismo",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/gran-turismo_1.0.0",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SCES/009/SCES-00984.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Gran Turismo 2 - Simulation Mode",
+        "bundleId": "com.ikiraplus-ps1.granturismo2simulationmode",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/gran-turismo-2-simulatio-nmode_1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797148658115.png",
+        "certificate_footer": true
+      }
+    ]
+  }
+}
