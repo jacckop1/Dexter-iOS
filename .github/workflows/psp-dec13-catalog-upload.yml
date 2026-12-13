@@ -1,0 +1,56 @@
+name: New 10 PSP IPA to Saved Messages
+run-name: 10 new PSP games with certificate quote
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - switch_uploader/psp_dec13_catalog.json
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Choose one batch or both
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - psp_dec13_batch_1
+          - psp_dec13_batch_2
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-premium-one-off-switch
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        batch: ${{ fromJSON(github.event_name == 'push' && '["psp_dec13_batch_1","psp_dec13_batch_2"]' || inputs.batch == 'all' && '["psp_dec13_batch_1","psp_dec13_batch_2"]' || format('["{0}"]', inputs.batch)) }}
+    name: ${{ matrix.batch }}
+    env:
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
+      CATALOG_MANIFEST: psp_dec13_catalog.json
+      CATALOG_BATCH: ${{ matrix.batch }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r switch_uploader/requirements.txt
+      - run: python -m unittest discover -s switch_uploader -p 'test_*.py' -v
+      - name: Validate catalog
+        run: cd switch_uploader && python -c 'from pathlib import Path; from catalog_upload import load_catalog; print({k:len(v) for k,v in load_catalog(Path("psp_dec13_catalog.json")).items()})'
+      - run: python switch_uploader/catalog_upload.py
