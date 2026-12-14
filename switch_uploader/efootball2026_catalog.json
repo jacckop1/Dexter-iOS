@@ -1,0 +1,18 @@
+{
+  "source": "ikiraplus/store/jom.json",
+  "sourceBlob": "5a57a6e3fa1edd5918755ec0184b4285cf9dde34",
+  "total": 1,
+  "batches": {
+    "efootball2026": [
+      {
+        "name": "Efootball 2026",
+        "bundleId": "com.ikiraplus-psp.efootball2026",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://dl.ikiraplus.workers.dev/dl/efootball-2026_v1.0.0",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797239090070.png",
+        "certificate_footer": true
+      }
+    ]
+  }
+}
