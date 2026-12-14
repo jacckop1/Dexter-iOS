@@ -1,0 +1,70 @@
+name: Hitman Absolution and Resident Evil 4 to Saved Messages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/native-pair-1214.yml']
+permissions:
+  contents: write
+concurrency:
+  group: telegram-premium-one-off-switch
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish one-time public key
+        run: |
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$RUNNER_TEMP/key.pem" 2>/dev/null
+          openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout > public.pem
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add public.pem
+          git commit -m "One-time public key for native game pair"
+          git push origin HEAD:refs/heads/pair-key-$GITHUB_RUN_ID
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r switch_uploader/requirements.txt
+      - name: Receive only the expected encrypted sources
+        run: |
+          for i in {1..60}; do
+            git fetch -q --depth=1 origin main
+            if git show FETCH_HEAD:switch_uploader/pair-$GITHUB_RUN_ID.enc > "$RUNNER_TEMP/pair.enc" 2>/dev/null; then break; fi
+            sleep 10
+          done
+          base64 -d "$RUNNER_TEMP/pair.enc" | openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/key.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 > "$RUNNER_TEMP/pair"
+          echo "ff8ce24a33190a3648b4f3a9a4e4b014c512b3a78612d6ff79f74f33f7c4770a  $RUNNER_TEMP/pair" | sha256sum -c -
+          rm "$RUNNER_TEMP/key.pem"
+      - name: Remove temporary public key branch
+        if: always()
+        run: git push origin --delete pair-key-$GITHUB_RUN_ID || true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Send both IPAs and verify Telegram thumbnails
+        working-directory: switch_uploader
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
+          CATALOG_BATCH: native
+        run: |
+          python -u - <<'PY'
+          import asyncio, os, json, pathlib
+          import catalog_upload as upload
+          sources = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "pair").read_text())
+          rows = [
+              ("Hitman Absolution", "1.3.1", "لعبة تسلل بشخصية العميل 47، تگدر تتنكر وتختار أكثر من طريقة لإنجاز كل مهمة."),
+              ("Resident Evil 4", "1.0.7", "لعبة رعب وبقاء، تلعب بشخصية ليون بمهمة إنقاذ آشلي داخل قرية معزولة.")
+          ]
+          games = []
+          for url, (name, version, note) in zip(sources, rows, strict=True):
+              icon = url.removesuffix(".ipa") + ".png"
+              for value in (url, icon, url.rsplit("/",1)[0], url.split("/")[-1]):
+                  print("::add-mask::"+value)
+              games.append(dict(name=name,version=version,note=note,ipaUrl=url,icon=icon,certificate_footer=True))
+          upload.load_catalog = lambda: {"native": games}
+          asyncio.run(upload.main())
+          PY
