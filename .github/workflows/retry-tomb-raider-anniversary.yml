@@ -1,0 +1,48 @@
+name: Retry Tomb Raider Anniversary to Saved Messages
+run-name: Tomb Raider Anniversary - single retry with certificate quote
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/retry-tomb-raider-anniversary.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: telegram-premium-one-off-switch
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
+      CATALOG_MANIFEST: tomb_raider_retry.json
+      CATALOG_BATCH: tomb_raider_only
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r switch_uploader/requirements.txt
+      - run: python -m unittest discover -s switch_uploader -p 'test_*.py' -v
+      - name: Select only original Tomb Raider entry
+        working-directory: switch_uploader
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from catalog_upload import load_catalog
+          original = json.loads(Path("psp_dec13_catalog.json").read_text(encoding="utf-8"))
+          games = [g for group in original["batches"].values() for g in group if g["bundleId"] == "com.ikiraplus-psp.tombraideranniversary"]
+          assert len(games) == 1 and games[0]["certificate_footer"] is True
+          target = Path("tomb_raider_retry.json")
+          target.write_text(json.dumps({"total": 1, "batches": {"tomb_raider_only": games}}, ensure_ascii=False), encoding="utf-8")
+          print({k: len(v) for k,v in load_catalog(target).items()})
+          PY
+      - run: python switch_uploader/catalog_upload.py
