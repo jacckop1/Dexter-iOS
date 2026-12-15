@@ -127,12 +127,8 @@ def strict_square_thumbnail(url, dest):
         im.load()
         rgb = im.convert("RGB")
         w, h = rgb.size
-        # Preserve the uploaded square art; only crop legacy portrait sources.
         if w != h:
-            side = min(w, h)
-            x = (w - side) // 2
-            y = min(round(h * 0.08), h - side) if h > w else 0
-            rgb = rgb.crop((x, y, x + side, y + side))
+            raise RuntimeError(f"Catalog artwork is not square: {w}x{h}")
         rgb = rgb.resize((320, 320), Image.Resampling.LANCZOS)
         for quality in (90, 80, 70, 60, 50):
             rgb.save(dest, "JPEG", quality=quality, optimize=True)
@@ -195,7 +191,8 @@ def certificate_caption(note):
 async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
     url, art = pair
     label = f"ipa-{i}"
-    reserve = min(MAX_FILE_BYTES, disk.capacity)
+    expected = int((catalog or {}).get("sizeBytes") or 0)
+    reserve = min(expected or MAX_FILE_BYTES, MAX_FILE_BYTES, disk.capacity)
     if reserve <= 0:
         print(f"[{label}] FAILED: insufficient disk", flush=True)
         return False
@@ -207,10 +204,14 @@ async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
             with tempfile.TemporaryDirectory(dir=root, prefix=f"{label}-") as work:
                 out = Path(work) / "download.ipa"
                 thumb = Path(work) / "thumb.jpg"
+                strict = catalog is not None and os.getenv("CATALOG_STRICT_SQUARE") == "1"
+                if strict:
+                    method = await asyncio.to_thread(strict_square_thumbnail, art, thumb)
+                    print(f"[{label}] {catalog['name']}; verified {method}", flush=True)
                 print(f"[{label}] Download started", flush=True)
                 size = await asyncio.to_thread(download_single, url, out, reserve,
                                                label=label, connections=8)
-                if out.stat().st_size != size or not zipfile.is_zipfile(out):
+                if out.stat().st_size != size or (expected and size != expected) or not zipfile.is_zipfile(out):
                     raise RuntimeError("Invalid or incomplete IPA")
                 filename = await asyncio.to_thread(ipa_filename, out, f"IPA {i} [ {USER_TAG} ].ipa")
                 caption = ""
@@ -221,9 +222,7 @@ async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
                     if catalog.get("certificate_footer"):
                         caption, entities = certificate_caption(caption)
                         formatting["formatting_entities"] = entities
-                if catalog is not None and os.getenv("CATALOG_STRICT_SQUARE") == "1":
-                    method = await asyncio.to_thread(strict_square_thumbnail, art, thumb)
-                else:
+                if not strict:
                     method = await asyncio.to_thread(make_thumbnail, out, thumb, art, catalog is not None)
                 renamed = out.with_name(filename)
                 if renamed != out:
