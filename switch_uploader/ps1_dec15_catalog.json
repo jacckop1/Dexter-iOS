@@ -1,0 +1,213 @@
+{
+  "source": "ikiraplus/store/jom.json",
+  "sourceBlob": "6df40d5114fc5f3a9ed0a860ba1c78f8eb83e4f6",
+  "total": 22,
+  "batches": {
+    "ps1_dec15_batch_1": [
+      {
+        "name": "Resident Evil 3 - Nemesis",
+        "bundleId": "com.ikiraplus-ps1.residentevil3nemesis",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Resident-Evil-3-Nemesis.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Resident%20Evil%203%20-%20Nemesis%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Batman Forever - The Arcade Game",
+        "bundleId": "com.ikiraplus-ps1.batmanforeverthearcadegame",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Batman-Forever-The-Arcade-Game.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Batman%20Forever%20-%20The%20Arcade%20Game%20(Europe).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Saban's Power Rangers - Time Force",
+        "bundleId": "com.ikiraplus-ps1.powerrangerstimeforce",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Power-Rangers-Time-Force.ipa",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLUS-01351.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Twisted Metal",
+        "bundleId": "com.ikiraplus-ps1.twistedmetal",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Twisted-Metal.ipa",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SCES-00061.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Super Shot Soccer",
+        "bundleId": "com.ikiraplus-ps1.supershotsoccer",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Super-Shot-Soccer.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Super%20Shot%20Soccer%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Dragon Ball Z - Ultimate Battle 22",
+        "bundleId": "com.ikiraplus-ps1.dragonballzultimatebattle22",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Dragon-Ball-Z-Ultimate-Battle-22.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Dragon%20Ball%20Z%20-%20Ultimate%20Battle%2022%20(France).png",
+        "certificate_footer": true
+      }
+    ],
+    "ps1_dec15_batch_2": [
+      {
+        "name": "Mortal Kombat - Special Forces",
+        "bundleId": "com.ikiraplus-ps1.mortalkombatspecialforces",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Mortal-Kombat-Special-Forces.ipa",
+        "icon": "https://psxdatacenter.com/images/covers/U/M/SLUS-00824.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Batman - Gotham City Racer",
+        "bundleId": "com.ikiraplus-ps1.batmangothamcityracer",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Batman-Gotham-City-Racer.ipa",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLUS-01141.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Mortal Kombat Trilogy",
+        "bundleId": "com.ikiraplus-ps1.mortalkombattrilogy",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Mortal-Kombat-Trilogy.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Mortal%20Kombat%20Trilogy%20(Japan).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Delta Force Urban Warfare",
+        "bundleId": "com.ikiraplus-ps1.deltaforceurbanwarfare",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Delta-Force-Urban-Warfare.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Delta%20Force%20Urban%20Warfare%20(USA)%20(En%2CFr%2CEs).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Adidas Power Soccer 98",
+        "bundleId": "com.ikiraplus-ps1.adidaspowersoccer98",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Adidas-Power-Soccer-98.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Adidas%20Power%20Soccer%2098%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Time Crisis",
+        "bundleId": "com.ikiraplus-ps1.timecrisis",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Time-Crisis.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Time%20Crisis%20(Japan).png",
+        "certificate_footer": true
+      }
+    ],
+    "ps1_dec15_batch_3": [
+      {
+        "name": "Batman And Robin",
+        "bundleId": "com.ikiraplus-ps1.batmanrobin",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Batman-and-Robin.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Batman%20_%20Robin%20(Italy).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "The Lion King - Simba's Mighty Adventure",
+        "bundleId": "com.ikiraplus-ps1.disneysthelionkingiisimbasmightyadventure",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Disneys-The-Lion-King-II-Simbas-Mighty-Adventure.ipa",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLUS/012/SLUS-01282.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Tomb Raider III - Adventures of Lara Croft",
+        "bundleId": "com.ikiraplus-ps1.tombraider3adventuresoflaracroft",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Tomb-Raider-3-Adventures-of-Lara-Croft.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Tomb%20Raider%20III%20-%20Adventures%20of%20Lara%20Croft%20(USA)%20(Rev%201).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Street Fighter Collection - Disc 1",
+        "bundleId": "com.ikiraplus-ps1.streetfightercollectiondisc1",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Street-Fighter-Collection-Disc-1.ipa",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLES-10998.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Vigilante 8 - 2nd Offense",
+        "bundleId": "com.ikiraplus-ps1.vigilante82ndoffense",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Vigilante-8-2nd-Offense.ipa",
+        "icon": "https://raw.githubusercontent.com/jamescook/psx-artwork/main/covers/SLPS/017/SLPS-01703.jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Street Fighter EX2 Plus",
+        "bundleId": "com.ikiraplus-ps1.streetfighterex2plus",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Street-Fighter-EX2-Plus.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Street%20Fighter%20EX2%20Plus%20(Japan).png",
+        "certificate_footer": true
+      }
+    ],
+    "ps1_dec15_batch_4": [
+      {
+        "name": "Medal Of Honor Underground",
+        "bundleId": "com.ikiraplus-ps1.medalofhonorunderground",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Medal-of-Honor-Underground.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Medal%20of%20Honor%20-%20Underground%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "SpiderMan 2 - Enter Electro",
+        "bundleId": "com.ikiraplus-ps1.spiderman2enterelectro",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Spider-Man-2-Enter-Electro.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Spider-Man%202%20-%20Enter%20-%20Electro%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "The Mummy",
+        "bundleId": "com.ikiraplus-ps1.themummy",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/The-Mummy.ipa",
+        "icon": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Mummy%2C%20The%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Diablo",
+        "bundleId": "com.ikiraplus-ps1.diablo",
+        "version": "1.0.0",
+        "note": "لعبة بلايستيشن 1 مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Diablo.ipa",
+        "icon": "https://raw.githubusercontent.com/xlenore/psx-covers/main/covers/default/SLPS-01416.jpg",
+        "certificate_footer": true
+      }
+    ]
+  }
+}
