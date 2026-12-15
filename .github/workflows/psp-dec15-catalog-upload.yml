@@ -1,5 +1,5 @@
 name: December 15 PSP IPA to Saved Messages
-run-name: 29 new PSP games with certificate quote
+run-name: 29 PSP games - strict square cover repair
 on:
   push:
     branches: [main]
@@ -22,7 +22,7 @@ permissions:
   contents: read
 concurrency:
   group: telegram-premium-one-off-switch
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -39,6 +39,8 @@ jobs:
       TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
       CATALOG_MANIFEST: psp_dec15_catalog.json
       CATALOG_BATCH: ${{ matrix.batch }}
+      CATALOG_STRICT_SQUARE: '1'
+      CATALOG_REPAIR_SINCE: '2026-12-15T15:26:45Z'
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
