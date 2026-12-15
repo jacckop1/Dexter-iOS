@@ -4,6 +4,7 @@ import json
 import os
 import tempfile
 from pathlib import Path
+from datetime import datetime
 
 from telethon import TelegramClient
 from telethon.sessions import StringSession
@@ -52,6 +53,18 @@ async def main():
         me = await client.get_me()
         if not me or not await client.is_user_authorized() or getattr(me, "bot", False) or not getattr(me, "premium", False):
             raise RuntimeError("Active PERSONAL Telegram Premium account required")
+        if os.getenv("CATALOG_STRICT_SQUARE") == "1":
+            since = datetime.fromisoformat(required_env("CATALOG_REPAIR_SINCE").replace("Z", "+00:00"))
+            wanted = {safe_filename(f"{g['name']} - {g['version']} [ {USER_TAG} ].ipa") for g in games}
+            previous = {}
+            async for msg in client.iter_messages("me", limit=1000):
+                if msg.date < since:
+                    break
+                filename = getattr(msg.file, "name", None) if msg.file else None
+                if filename in wanted and filename not in previous:
+                    previous[filename] = msg.id
+            client._catalog_repair_messages = previous
+            print(f"Matching existing uploads to replace: {len(previous)}", flush=True)
         print(f"Selected {batch}: {len(games)} games", flush=True)
         with tempfile.TemporaryDirectory(prefix="psp-ps1-") as folder:
             root = Path(folder)
