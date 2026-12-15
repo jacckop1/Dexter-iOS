@@ -1,5 +1,5 @@
-name: PSP upload paused
-run-name: Pause PSP Telegram uploads - no uploads
+name: PSP - 29 games sorted by size, five concurrent batches
+run-name: PSP 29 - updated catalog square covers - parallel batches
 on:
   push:
     branches: [main]
@@ -10,10 +10,30 @@ permissions:
   contents: read
 concurrency:
   group: telegram-premium-one-off-switch
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  paused:
+  upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 1
+    timeout-minutes: 350
+    env:
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
+      CATALOG_MANIFEST: psp_dec15_catalog.json
+      CATALOG_BATCH: all_parallel
+      CATALOG_STRICT_SQUARE: '1'
+      CATALOG_REPAIR_SINCE: '2026-12-15T15:26:45Z'
+      PYTHONUNBUFFERED: '1'
     steps:
-      - run: echo "PSP uploads paused at owner request. No Telegram connection or upload."
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r switch_uploader/requirements.txt
+      - run: python -m unittest discover -s switch_uploader -p 'test_*.py' -v
+      - name: Validate sorted catalog
+        run: cd switch_uploader && python -c 'from pathlib import Path; from catalog_upload import load_catalog; b=load_catalog(Path("psp_dec15_catalog.json")); print({k:len(v) for k,v in b.items()}); g=[x for v in b.values() for x in v]; assert len(g)==29 and [x["sizeBytes"] for x in g]==sorted(x["sizeBytes"] for x in g)'
+      - name: Upload all five batches concurrently
+        run: python switch_uploader/catalog_upload.py
