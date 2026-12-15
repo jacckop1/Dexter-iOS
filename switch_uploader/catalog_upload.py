@@ -42,9 +42,16 @@ async def main():
     batch = required_env("CATALOG_BATCH")
     manifest = os.getenv("CATALOG_MANIFEST", "").strip()
     batches = load_catalog(Path(__file__).with_name(manifest)) if manifest else load_catalog()
-    if batch not in batches:
+    parallel = batch == "all_parallel"
+    if not parallel and batch not in batches:
         raise RuntimeError("Unknown catalog batch")
-    games = batches[batch]
+    selected = batches if parallel else {batch: batches[batch]}
+    games = [g for group in selected.values() for g in group]
+    if parallel:
+        if len(games) != 29 or any(not isinstance(g.get("sizeBytes"), int) or g["sizeBytes"] <= 0 for g in games):
+            raise RuntimeError("Expected 29 games with verified sizes")
+        if [g["sizeBytes"] for g in games] != sorted(g["sizeBytes"] for g in games):
+            raise RuntimeError("Catalog must be sorted ascending by size")
     client = TelegramClient(StringSession(required_env("TG_STRING_SESSION")),
                             int(required_env("TG_API_ID")), required_env("TG_API_HASH"),
                             connection_retries=10, request_retries=8, auto_reconnect=True, timeout=30)
@@ -68,9 +75,23 @@ async def main():
         print(f"Selected {batch}: {len(games)} games", flush=True)
         with tempfile.TemporaryDirectory(prefix="psp-ps1-") as folder:
             root = Path(folder)
-            disk, slots, lock = DiskBudget(root), asyncio.Semaphore(3), asyncio.Lock()
-            results = await asyncio.gather(*(process(client, (g["ipaUrl"], g["icon"]), i,
-                root, disk, slots, lock, catalog=g) for i, g in enumerate(games, 1)))
+            disk, slots, lock = DiskBudget(root), asyncio.Semaphore(5 if parallel else 3), asyncio.Lock()
+            if parallel:
+                positions = {g["bundleId"]: i for i, g in enumerate(games, 1)}
+                async def run_group(name, group):
+                    print(f"START {name}: {len(group)} games, ascending size", flush=True)
+                    answers = []
+                    for g in group:
+                        print(f"{name} | {g['name']} | {g['sizeBytes']} bytes", flush=True)
+                        answers.append(await process(client, (g["ipaUrl"], g["icon"]),
+                            positions[g["bundleId"]], root, disk, slots, lock, catalog=g))
+                    print(f"COMPLETE {name}: {sum(answers)}/{len(answers)}", flush=True)
+                    return answers
+                groups = await asyncio.gather(*(run_group(name, group) for name, group in selected.items()))
+                results = [ok for group in groups for ok in group]
+            else:
+                results = await asyncio.gather(*(process(client, (g["ipaUrl"], g["icon"]), i,
+                    root, disk, slots, lock, catalog=g) for i, g in enumerate(games, 1)))
         print(f"COMPLETE: {sum(results)}/{len(games)} verified uploads", flush=True)
         if not all(results):
             raise RuntimeError("Failed games: " + ", ".join(g["name"] for g, ok in zip(games, results) if not ok))
