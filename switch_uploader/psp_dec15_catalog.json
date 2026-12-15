@@ -1,0 +1,278 @@
+{
+  "source": "ikiraplus/store/jom.json",
+  "sourceBlob": "7438e3d1d00afed592024d51dd1fe94d56d56bb4",
+  "total": 29,
+  "batches": {
+    "psp_dec15_batch_1": [
+      {
+        "name": "Ben 10 - Ultimate Alien - Cosmic Destruction",
+        "bundleId": "com.ikiraplus-psp.ben10ultimatealiencosmicdestruction",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Ben-10-Ultimate-Alien-Cosmic-Destruction.ipa",
+        "icon": "https://raw.githubusercontent.com/igiteam/psp-covers/main/covers/Ben%2010%20-%20Ultimate%20Alien%20-%20Cosmic%20Destruction%20(USA).png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Ben 10 - Protector of Earth",
+        "bundleId": "com.ikiraplus-psp.ben10protectorofearth",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Ben-10-Protector-of-Earth.ipa",
+        "icon": "https://raw.githubusercontent.com/dipubadatya/psp-covers-hd/main/covers/Ben%2010%20-%20Protector%20of%20Earth%20(USA).jpg",
+        "certificate_footer": true
+      },
+      {
+        "name": "Dante's Inferno",
+        "bundleId": "com.ikiraplus-psp.dantesinferno",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Dantes-Inferno.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797346656584.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "UFC 2010 Undisputed",
+        "bundleId": "com.ikiraplus-psp.ufc2010undisputed",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/UFC-2010-Undisputed.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797346685235.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Midnight Club 3 - DUB Edition",
+        "bundleId": "com.ikiraplus-psp.midnightclub3dubedition",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Midnight-Club-3-DUB-Edition.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797346769699.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Tom Clancy's Ghost Recon - Predator",
+        "bundleId": "com.ikiraplus-psp.tomclancysghostreconpredator",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Tom-Clancys-Ghost-Recon-Predator.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797346815474.png",
+        "certificate_footer": true
+      }
+    ],
+    "psp_dec15_batch_2": [
+      {
+        "name": "Soulcalibur - Broken Destiny",
+        "bundleId": "com.ikiraplus-psp.soulcaliburbrokendestiny",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Soulcalibur-Broken-Destiny.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797346855505.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Need for Speed - ProStreet",
+        "bundleId": "com.ikiraplus-psp.needforspeedprostreet",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Need-for-Speed-ProStreet.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797346895585.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Spider-Man - Web of Shadows",
+        "bundleId": "com.ikiraplus-psp.spidermanwebofshadows",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Spider-Man-Web-of-Shadows.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347108088.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Tekken 6",
+        "bundleId": "com.ikiraplus-psp.tekken6",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Tekken-6.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347141324.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Justice League Heroes",
+        "bundleId": "com.ikiraplus-psp.justiceleagueheroes",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Justice-League-Heroes.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347169459.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "MTX Mototrax",
+        "bundleId": "com.ikiraplus-psp.mtxmototrax",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/MTX-Mototrax.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347207909.png",
+        "certificate_footer": true
+      }
+    ],
+    "psp_dec15_batch_3": [
+      {
+        "name": "Silent Hill - Shattered Memories",
+        "bundleId": "com.ikiraplus-psp.silenthillshatteredmemories",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Silent-Hill-Shattered-Memories.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347251634.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Sonic Rivals",
+        "bundleId": "com.ikiraplus-psp.sonicrivals",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Sonic-Rivals.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347295046.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Tomb Raider - Legend",
+        "bundleId": "com.ikiraplus-psp.tombraiderlegend",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Tomb-Raider-Legend.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347368431.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "WWE SmackDown vs RAW 2006",
+        "bundleId": "com.ikiraplus-psp.wwesmackdownvsraw2006",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/WWE-SmackDown-vs-RAW-2006.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347691144.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Spider-Man 3",
+        "bundleId": "com.ikiraplus-psp.spiderman3",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Spider-Man-3.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347840296.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "FIFA Soccer 13",
+        "bundleId": "com.ikiraplus-psp.fifasoccer13",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/FIFA-Soccer-13.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347877542.png",
+        "certificate_footer": true
+      }
+    ],
+    "psp_dec15_batch_4": [
+      {
+        "name": "SWAT - Target Liberty",
+        "bundleId": "com.ikiraplus-psp.swattargetliberty",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/SWAT-Target-Liberty.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347924327.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Pro Evolution Soccer 2010",
+        "bundleId": "com.ikiraplus-psp.proevolutionsoccer2010",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Pro-Evolution-Soccer-2010.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797347958032.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Tom Clancy's Ghost Recon - Advanced Warfighter 2",
+        "bundleId": "com.ikiraplus-psp.tomclancysghostreconadvancedwarfighter2",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Tom-Clancys-Ghost-Recon-Advanced-Warfighter-2.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348005984.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Sonic Rivals 2",
+        "bundleId": "com.ikiraplus-psp.sonicrivals2",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Sonic-Rivals-2.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348037064.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Shrek the Third",
+        "bundleId": "com.ikiraplus-psp.shrekthethird",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Shrek-the-Third.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348075350.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "World Soccer Winning Eleven 2012",
+        "bundleId": "com.ikiraplus-psp.worldsoccerwinningeleven2012",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/World-Soccer-Winning-Eleven-2012.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348109332.png",
+        "certificate_footer": true
+      }
+    ],
+    "psp_dec15_batch_5": [
+      {
+        "name": "NBA 2K10",
+        "bundleId": "com.ikiraplus-psp.nba2k10",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/NBA-2K10.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348147959.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Syphon Filter - Logan's Shadow",
+        "bundleId": "com.ikiraplus-psp.syphonfilterlogansshadow",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Syphon-Filter-Logans-Shadow.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348189726.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Crash Bandicoot - Gacchanko World",
+        "bundleId": "com.ikiraplus-psp.crashbandicootgacchankoworld",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Crash-Bandicoot-Gacchanko-World.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348239369.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Field Commander",
+        "bundleId": "com.ikiraplus-psp.fieldcommander",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Field-Commander.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348267307.png",
+        "certificate_footer": true
+      },
+      {
+        "name": "Metal Gear Solid - Acid 2",
+        "bundleId": "com.ikiraplus-psp.metalgearsolidacid2",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـPSP مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n- تدعم خاصية ربط يد التحكم Joystick.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية الـ Cheat او قائمة الغش الجاهزة والمدمجة داخل اللعبة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 11 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/ipa/Metal-Gear-Solid-Acid-2.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797348296773.png",
+        "certificate_footer": true
+      }
+    ]
+  }
+}
