@@ -112,6 +112,35 @@ def fetch_art(http, url, dest):
     return jpeg(raw, dest)
 
 
+def strict_square_thumbnail(url, dest):
+    if not valid_url(url):
+        raise RuntimeError("Missing catalog artwork")
+    with requests.Session() as http:
+        with http.get(url, stream=True, timeout=(10, 30)) as response:
+            response.raise_for_status()
+            raw = bytearray()
+            for chunk in response.iter_content(65536):
+                raw.extend(chunk)
+                if len(raw) > MAX_ART:
+                    raise RuntimeError("Artwork exceeds size limit")
+    with Image.open(io.BytesIO(raw)) as im:
+        im.load()
+        rgb = im.convert("RGB")
+        w, h = rgb.size
+        # Preserve the uploaded square art; only crop legacy portrait sources.
+        if w != h:
+            side = min(w, h)
+            x = (w - side) // 2
+            y = min(round(h * 0.08), h - side) if h > w else 0
+            rgb = rgb.crop((x, y, x + side, y + side))
+        rgb = rgb.resize((320, 320), Image.Resampling.LANCZOS)
+        for quality in (90, 80, 70, 60, 50):
+            rgb.save(dest, "JPEG", quality=quality, optimize=True)
+            if dest.stat().st_size < 200000:
+                return f"strict catalog square ({w}x{h} -> 320x320)"
+    raise RuntimeError("Square artwork could not be encoded")
+
+
 def make_thumbnail(ipa, dest, supplied="", prefer_supplied=False):
     if supplied and prefer_supplied:
         try:
@@ -192,7 +221,10 @@ async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
                     if catalog.get("certificate_footer"):
                         caption, entities = certificate_caption(caption)
                         formatting["formatting_entities"] = entities
-                method = await asyncio.to_thread(make_thumbnail, out, thumb, art, catalog is not None)
+                if catalog is not None and os.getenv("CATALOG_STRICT_SQUARE") == "1":
+                    method = await asyncio.to_thread(strict_square_thumbnail, art, thumb)
+                else:
+                    method = await asyncio.to_thread(make_thumbnail, out, thumb, art, catalog is not None)
                 renamed = out.with_name(filename)
                 if renamed != out:
                     out.rename(renamed)
@@ -203,9 +235,16 @@ async def process(client, pair, i, root, disk, slots, send_lock, catalog=None):
                 else:
                     uploaded = await upload_big_parts(client, out, concurrency=6, label=label)
                 async with send_lock:
-                    msg = await client.send_file("me", uploaded, thumb=str(thumb), force_document=True,
-                                                 mime_type="application/octet-stream", caption=caption, parse_mode=None,
-                                                 attributes=[DocumentAttributeFilename(filename)], **formatting)
+                    existing = getattr(client, "_catalog_repair_messages", {}).get(filename)
+                    if existing is not None:
+                        msg = await client.edit_message("me", existing, text=caption, file=uploaded,
+                            thumb=str(thumb), force_document=True, parse_mode=None,
+                            attributes=[DocumentAttributeFilename(filename)], **formatting)
+                        print(f"[{label}] Replaced existing document {existing}", flush=True)
+                    else:
+                        msg = await client.send_file("me", uploaded, thumb=str(thumb), force_document=True,
+                                                     mime_type="application/octet-stream", caption=caption, parse_mode=None,
+                                                     attributes=[DocumentAttributeFilename(filename)], **formatting)
                 doc = getattr(msg, "document", None)
                 if not doc or doc.size != size or not getattr(doc, "thumbs", None) or (getattr(msg, "raw_text", None) or "") != caption:
                     raise RuntimeError("Telegram delivery/thumbnail not verified; inspect Saved Messages before retry")
