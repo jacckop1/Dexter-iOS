@@ -1,56 +1,19 @@
-name: December 15 PSP IPA to Saved Messages
-run-name: 29 PSP games - strict square cover repair
+name: PSP upload paused
+run-name: Pause PSP Telegram uploads - no uploads
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/psp-dec15-catalog-upload.yml'
   workflow_dispatch:
-    inputs:
-      batch:
-        description: Select batch
-        type: choice
-        default: all
-        options:
-          - all
-          - psp_dec15_batch_1
-          - psp_dec15_batch_2
-          - psp_dec15_batch_3
-          - psp_dec15_batch_4
-          - psp_dec15_batch_5
 permissions:
   contents: read
 concurrency:
   group: telegram-premium-one-off-switch
   cancel-in-progress: true
 jobs:
-  upload:
+  paused:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        batch: ${{ fromJSON(github.event_name == 'push' && '["psp_dec15_batch_1","psp_dec15_batch_2","psp_dec15_batch_3","psp_dec15_batch_4","psp_dec15_batch_5"]' || inputs.batch == 'all' && '["psp_dec15_batch_1","psp_dec15_batch_2","psp_dec15_batch_3","psp_dec15_batch_4","psp_dec15_batch_5"]' || format('["{0}"]', inputs.batch)) }}
-    name: ${{ matrix.batch }}
-    env:
-      TG_API_ID: ${{ secrets.TG_API_ID }}
-      TG_API_HASH: ${{ secrets.TG_API_HASH }}
-      TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
-      CATALOG_MANIFEST: psp_dec15_catalog.json
-      CATALOG_BATCH: ${{ matrix.batch }}
-      CATALOG_STRICT_SQUARE: '1'
-      CATALOG_REPAIR_SINCE: '2026-12-15T15:26:45Z'
-      PYTHONUNBUFFERED: '1'
+    timeout-minutes: 1
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r switch_uploader/requirements.txt
-      - run: python -m unittest discover -s switch_uploader -p 'test_*.py' -v
-      - name: Validate catalog
-        run: cd switch_uploader && python -c 'from pathlib import Path; from catalog_upload import load_catalog; print({k:len(v) for k,v in load_catalog(Path("psp_dec15_catalog.json")).items()})'
-      - run: python switch_uploader/catalog_upload.py
+      - run: echo "PSP uploads paused at owner request. No Telegram connection or upload."
