@@ -2,6 +2,7 @@
 import asyncio
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 from datetime import datetime
@@ -24,7 +25,10 @@ def load_catalog(path=MANIFEST):
             raise RuntimeError("Each catalog batch must contain 1 to 6 games")
         for game in games:
             bundle = game["bundleId"].casefold()
-            if not bundle.startswith(("com.ikiraplus-psp.", "com.ikiraplus-ps1.", "com.ikiraplus-3ds.")):
+            if data.get("platform") == "native":
+                if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+){2,}", bundle):
+                    raise RuntimeError("Invalid native bundle ID")
+            elif not bundle.startswith(("com.ikiraplus-psp.", "com.ikiraplus-ps1.", "com.ikiraplus-3ds.")):
                 raise RuntimeError("Unexpected platform")
             if bundle in seen or game["ipaUrl"] in links:
                 raise RuntimeError("Duplicate game or link in catalog")
