@@ -24,7 +24,7 @@ def load_catalog(path=MANIFEST):
             raise RuntimeError("Each catalog batch must contain 1 to 6 games")
         for game in games:
             bundle = game["bundleId"].casefold()
-            if not bundle.startswith(("com.ikiraplus-psp.", "com.ikiraplus-ps1.")):
+            if not bundle.startswith(("com.ikiraplus-psp.", "com.ikiraplus-ps1.", "com.ikiraplus-3ds.")):
                 raise RuntimeError("Unexpected platform")
             if bundle in seen or game["ipaUrl"] in links:
                 raise RuntimeError("Duplicate game or link in catalog")
@@ -48,8 +48,9 @@ async def main():
     selected = batches if parallel else {batch: batches[batch]}
     games = [g for group in selected.values() for g in group]
     if parallel:
-        if len(games) != 29 or any(not isinstance(g.get("sizeBytes"), int) or g["sizeBytes"] <= 0 for g in games):
-            raise RuntimeError("Expected 29 games with verified sizes")
+        count = int(os.getenv("CATALOG_EXPECTED_COUNT", "29"))
+        if len(games) != count or any(not isinstance(g.get("sizeBytes"), int) or g["sizeBytes"] <= 0 for g in games):
+            raise RuntimeError(f"Expected {count} games with verified sizes")
         if [g["sizeBytes"] for g in games] != sorted(g["sizeBytes"] for g in games):
             raise RuntimeError("Catalog must be sorted ascending by size")
     client = TelegramClient(StringSession(required_env("TG_STRING_SESSION")),
@@ -60,7 +61,7 @@ async def main():
         me = await client.get_me()
         if not me or not await client.is_user_authorized() or getattr(me, "bot", False) or not getattr(me, "premium", False):
             raise RuntimeError("Active PERSONAL Telegram Premium account required")
-        if os.getenv("CATALOG_STRICT_SQUARE") == "1":
+        if os.getenv("CATALOG_STRICT_SQUARE") == "1" and os.getenv("CATALOG_REPAIR_SINCE", "").strip():
             since = datetime.fromisoformat(required_env("CATALOG_REPAIR_SINCE").replace("Z", "+00:00"))
             wanted = {safe_filename(f"{g['name']} - {g['version']} [ {USER_TAG} ].ipa") for g in games}
             previous = {}

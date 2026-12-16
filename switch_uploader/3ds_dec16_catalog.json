@@ -1,0 +1,71 @@
+{
+  "source": "ikiraplus/store/jom.json",
+  "sourceBlob": "6f47967aa96e363bb802b1e6c9c1dfc5d2895679",
+  "total": 6,
+  "batches": {
+    "nintendo_3ds_batch_1": [
+      {
+        "name": "Angry Birds Star Wars",
+        "bundleId": "com.ikiraplus-3ds.AngryBirdsStarWars",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-base-2641c5b/Angry-Birds-Star-Wars-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446016208.png",
+        "certificate_footer": true,
+        "sizeBytes": 146175176
+      },
+      {
+        "name": "New Super Mario Bros 2",
+        "bundleId": "com.ikiraplus-3ds.NewSuperMarioBros2",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-base-2641c5b/New-Super-Mario-Bros-2-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446069040.png",
+        "certificate_footer": true,
+        "sizeBytes": 301444333
+      },
+      {
+        "name": "The Legend of Zelda Ocarina of Time 3D",
+        "bundleId": "com.ikiraplus-3ds.ZeldaOcarinaOfTime3D",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-base-2641c5b/The-Legend-of-Zelda-Ocarina-of-Time-3D-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446131471.png",
+        "certificate_footer": true,
+        "sizeBytes": 332591499
+      }
+    ],
+    "nintendo_3ds_batch_2": [
+      {
+        "name": "Sonic Generations",
+        "bundleId": "com.ikiraplus-3ds.SonicGenerations",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-base-2641c5b/Sonic-Generations-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446310709.png",
+        "certificate_footer": true,
+        "sizeBytes": 660580204
+      },
+      {
+        "name": "Pro Evolution Soccer 2013 3D",
+        "bundleId": "com.ikiraplus-3ds.ProEvolutionSoccer20133D",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-base-2641c5b/Pro-Evolution-Soccer-2013-3D-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446266547.png",
+        "certificate_footer": true,
+        "sizeBytes": 925759632
+      },
+      {
+        "name": "Super Street Fighter IV 3D Edition",
+        "bundleId": "com.ikiraplus-3ds.SuperStreetFighterIV3DEdition",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-base-2641c5b/Super-Street-Fighter-IV-3D-Edition-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446352174.png",
+        "certificate_footer": true,
+        "sizeBytes": 1659649203
+      }
+    ]
+  }
+}
