@@ -1,0 +1,421 @@
+{
+  "source": "ikiraplus/store/jom.json + admin/missing-descriptions.json",
+  "sourceBlob": "42273d58cce20a9e2e04dfa05c9c438729ce0ddb",
+  "platform": "nintendo-3ds",
+  "total": 40,
+  "parallelLayout": "round_robin_size",
+  "batches": {
+    "nintendo_3ds_batch_1": [
+      {
+        "name": "Pokemon Adventure Red Chapter",
+        "bundleId": "com.ikiraplus-3ds.PokemonAdventureRedChapter",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-04/Pokemon-Adventure-Red-Chapter-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502347150.png",
+        "certificate_footer": true,
+        "sizeBytes": 24750199
+      },
+      {
+        "name": "Pac Man Party 3D",
+        "bundleId": "com.ikiraplus-3ds.PacManParty3D",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-05/Pac-Man-Party-3D-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501857817.png",
+        "certificate_footer": true,
+        "sizeBytes": 184008450
+      },
+      {
+        "name": "The Legend of Zelda Ocarina of Time 3D",
+        "bundleId": "com.ikiraplus-3ds.ZeldaOcarinaOfTime3D",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-original-six/The-Legend-of-Zelda-Ocarina-of-Time-3D-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446131471.png",
+        "certificate_footer": true,
+        "sizeBytes": 335162823
+      },
+      {
+        "name": "Paper Mario Sticker Star",
+        "bundleId": "com.ikiraplus-3ds.PaperMarioStickerStar",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-01/Paper-Mario-Sticker-Star-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502014357.png",
+        "certificate_footer": true,
+        "sizeBytes": 522689382
+      },
+      {
+        "name": "Sonic Generations",
+        "bundleId": "com.ikiraplus-3ds.SonicGenerations",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-original-six/Sonic-Generations-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446310709.png",
+        "certificate_footer": true,
+        "sizeBytes": 660205989
+      },
+      {
+        "name": "Pro Evolution Soccer 2013 3D",
+        "bundleId": "com.ikiraplus-3ds.ProEvolutionSoccer20133D",
+        "version": "2013.3",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-original-six/Pro-Evolution-Soccer-2013-3D-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446266547.png",
+        "certificate_footer": true,
+        "sizeBytes": 925784366
+      },
+      {
+        "name": "One Piece Unlimited World Red",
+        "bundleId": "com.ikiraplus-3ds.OnePieceUnlimitedWorldRed",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-01/One-Piece-Unlimited-World-Red-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501913634.png",
+        "certificate_footer": true,
+        "sizeBytes": 1608616401
+      }
+    ],
+    "nintendo_3ds_batch_2": [
+      {
+        "name": "Ben 10 Omniverse",
+        "bundleId": "com.ikiraplus-3ds.Ben10Omniverse",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-05/Ben-10-Omniverse-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503066550.png",
+        "certificate_footer": true,
+        "sizeBytes": 102319659
+      },
+      {
+        "name": "Dragon Ball Z Extreme Butoden",
+        "bundleId": "com.ikiraplus-3ds.DragonBallZExtremeButoden",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-02/Dragon-Ball-Z-Extreme-Butoden-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502096246.png",
+        "certificate_footer": true,
+        "sizeBytes": 236483738
+      },
+      {
+        "name": "Driver Renegade",
+        "bundleId": "com.ikiraplus-3ds.DriverRenegade",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-05/Driver-Renegade-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501725561.png",
+        "certificate_footer": true,
+        "sizeBytes": 428306475
+      },
+      {
+        "name": "Pokemon Mystery Dungeon Gates To Infinity",
+        "bundleId": "com.ikiraplus-3ds.PokemonMysteryDungeonGatesToInfinity",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-07/Pokemon-Mystery-Dungeon-Gates-to-Infinity-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503294641.png",
+        "certificate_footer": true,
+        "sizeBytes": 572811613
+      },
+      {
+        "name": "Mario Kart 7",
+        "bundleId": "com.ikiraplus-3ds.MarioKart7",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-02/Mario-Kart-7-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501543062.png",
+        "certificate_footer": true,
+        "sizeBytes": 666262731
+      },
+      {
+        "name": "Pokemon Super Mystery Dungeon",
+        "bundleId": "com.ikiraplus-3ds.PokemonSuperMysteryDungeon",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-04/Pokemon-Super-Mystery-Dungeon-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502380742.png",
+        "certificate_footer": true,
+        "sizeBytes": 1156214855
+      },
+      {
+        "name": "Super Street Fighter IV 3D Edition",
+        "bundleId": "com.ikiraplus-3ds.SuperStreetFighterIV3DEdition",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-original-six/Super-Street-Fighter-IV-3D-Edition-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446352174.png",
+        "certificate_footer": true,
+        "sizeBytes": 1659236983
+      }
+    ],
+    "nintendo_3ds_batch_3": [
+      {
+        "name": "Mario Tennis Open",
+        "bundleId": "com.ikiraplus-3ds.MarioTennisOpen",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-02/Mario-Tennis-Open-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502040092.png",
+        "certificate_footer": true,
+        "sizeBytes": 126618494
+      },
+      {
+        "name": "Mario Party Island Tour",
+        "bundleId": "com.ikiraplus-3ds.MarioPartyIslandTour",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-03/Mario-Party-Island-Tour-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502280500.png",
+        "certificate_footer": true,
+        "sizeBytes": 276743263
+      },
+      {
+        "name": "Mario Luigi Paper Jam",
+        "bundleId": "com.ikiraplus-3ds.MarioLuigiPaperJam",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-04/Mario-Luigi-Paper-Jam-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501629198.png",
+        "certificate_footer": true,
+        "sizeBytes": 428767592
+      },
+      {
+        "name": "Dragon Ball Fusions",
+        "bundleId": "com.ikiraplus-3ds.DragonBallFusions",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-03/Dragon-Ball-Fusions-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501584548.png",
+        "certificate_footer": true,
+        "sizeBytes": 578504994
+      },
+      {
+        "name": "Lego City Undercover The Chase Begins",
+        "bundleId": "com.ikiraplus-3ds.LegoCityUndercoverTheChaseBegins",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-02/Lego-City-Undercover-The-Chase-Begins-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502073083.png",
+        "certificate_footer": true,
+        "sizeBytes": 718682820
+      },
+      {
+        "name": "Sonic Lost World",
+        "bundleId": "com.ikiraplus-3ds.SonicLostWorld",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-06/Sonic-Lost-World-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503093638.png",
+        "certificate_footer": true,
+        "sizeBytes": 1244498842
+      },
+      {
+        "name": "Pokemon Omega Ruby",
+        "bundleId": "com.ikiraplus-3ds.PokemonOmegaRuby",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-01/Pokemon-Omega-Ruby-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501517424.png",
+        "certificate_footer": true,
+        "sizeBytes": 1672084520
+      }
+    ],
+    "nintendo_3ds_batch_4": [
+      {
+        "name": "Angry Birds Star Wars",
+        "bundleId": "com.ikiraplus-3ds.AngryBirdsStarWars",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-original-six/Angry-Birds-Star-Wars-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446016208.png",
+        "certificate_footer": true,
+        "sizeBytes": 146543796
+      },
+      {
+        "name": "New Super Mario Bros 2",
+        "bundleId": "com.ikiraplus-3ds.NewSuperMarioBros2",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-original-six/New-Super-Mario-Bros-2-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797446069040.png",
+        "certificate_footer": true,
+        "sizeBytes": 302070830
+      },
+      {
+        "name": "Project X Zone",
+        "bundleId": "com.ikiraplus-3ds.ProjectXZone",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-04/Project-X-Zone-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502966014.png",
+        "certificate_footer": true,
+        "sizeBytes": 462568134
+      },
+      {
+        "name": "Kirby Triple Deluxe",
+        "bundleId": "com.ikiraplus-3ds.KirbyTripleDeluxe",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-06/Kirby-Triple-Deluxe-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503119343.png",
+        "certificate_footer": true,
+        "sizeBytes": 616046392
+      },
+      {
+        "name": "Digimon World Re Digitize",
+        "bundleId": "com.ikiraplus-3ds.DigimonWorldReDigitize",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-07/Digimon-World-Re-Digitize-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503256711.png",
+        "certificate_footer": true,
+        "sizeBytes": 754441031
+      },
+      {
+        "name": "Pokemon Y",
+        "bundleId": "com.ikiraplus-3ds.PokemonY",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-01/Pokemon-Y-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501881786.png",
+        "certificate_footer": true,
+        "sizeBytes": 1425617430
+      },
+      {
+        "name": "Monster Hunter 3 Ultimate",
+        "bundleId": "com.ikiraplus-3ds.MonsterHunter3Ultimate",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-04/Monster-Hunter-3-Ultimate-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501656897.png",
+        "certificate_footer": true,
+        "sizeBytes": 1696751732
+      }
+    ],
+    "nintendo_3ds_batch_5": [
+      {
+        "name": "Pokemon Rumble World",
+        "bundleId": "com.ikiraplus-3ds.PokemonRumbleWorld",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-04/Pokemon-Rumble-World-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501686015.png",
+        "certificate_footer": true,
+        "sizeBytes": 156901095
+      },
+      {
+        "name": "Mario Party The Top 100",
+        "bundleId": "com.ikiraplus-3ds.MarioPartyTheTop100",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-04/Mario-Party-The-Top-100-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502940925.png",
+        "certificate_footer": true,
+        "sizeBytes": 317274137
+      },
+      {
+        "name": "Lego The Hobbit",
+        "bundleId": "com.ikiraplus-3ds.LEGOTheHobbit",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-07/LEGO-The-Hobbit-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503224248.png",
+        "certificate_footer": true,
+        "sizeBytes": 475420745
+      },
+      {
+        "name": "Sonic All Stars Racing Transformed",
+        "bundleId": "com.ikiraplus-3ds.SonicAllStarsRacingTransformed",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-01/Sonic-All-Stars-Racing-Transformed-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501940106.png",
+        "certificate_footer": true,
+        "sizeBytes": 620264702
+      },
+      {
+        "name": "Miitopia",
+        "bundleId": "com.ikiraplus-3ds.Miitopia",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-miitopia/Miitopia-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503329399.png",
+        "certificate_footer": true,
+        "sizeBytes": 872461398
+      },
+      {
+        "name": "Pokemon X",
+        "bundleId": "com.ikiraplus-3ds.PokemonX",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-01/Pokemon-X-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501490133.png",
+        "certificate_footer": true,
+        "sizeBytes": 1425642197
+      }
+    ],
+    "nintendo_3ds_batch_6": [
+      {
+        "name": "Spongebob SquigglePants",
+        "bundleId": "com.ikiraplus-3ds.SpongeBobSquigglePants",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-05/SpongeBob-SquigglePants-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501796519.png",
+        "certificate_footer": true,
+        "sizeBytes": 179749508
+      },
+      {
+        "name": "Super Mario Maker",
+        "bundleId": "com.ikiraplus-3ds.SuperMarioMakerForNintendo3DS",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-03/Super-Mario-Maker-for-Nintendo-3DS-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797502315159.png",
+        "certificate_footer": true,
+        "sizeBytes": 323803644
+      },
+      {
+        "name": "Disney Infinity",
+        "bundleId": "com.ikiraplus-3ds.DisneyInfinity",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-05/Disney-Infinity-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501822789.png",
+        "certificate_footer": true,
+        "sizeBytes": 519892405
+      },
+      {
+        "name": "The Legend Of Zelda A Link Between Worlds",
+        "bundleId": "com.ikiraplus-3ds.ZeldaALinkBetweenWorlds",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-05/The-Legend-of-Zelda-A-Link-Between-Worlds-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503046716.png",
+        "certificate_footer": true,
+        "sizeBytes": 637169123
+      },
+      {
+        "name": "Project X Zone 2",
+        "bundleId": "com.ikiraplus-3ds.ProjectXZone2",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-retro-06/Project-X-Zone-2-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797503144372.png",
+        "certificate_footer": true,
+        "sizeBytes": 904991381
+      },
+      {
+        "name": "Kid Icarus Uprising",
+        "bundleId": "com.ikiraplus-3ds.KidIcarusUprising",
+        "version": "1.0.0",
+        "note": "لعبة جهاز الـ Nintendo 3DS مدمجة مع المحاكي.\n\nمميزات اللعبة :\n- تعمل بدون إنترنت ولا تحتاج JIT.\n-  تدعم خاصية حفظ التقدم والرجوع إليه.\n- تدعم خاصية عرض شاشتين والتحكم بهم او عرض شاشة مدمجة.\n- تعمل على إصدارات ios17 فما فوق.\n- ينصح بألعب بجهاز iPhone 13 فما فوق.",
+        "ipaUrl": "https://github.com/jacckop1/Emu4ios/releases/download/3ds-build29-batch-05/Kid-Icarus-Uprising-1.0.0.ipa",
+        "icon": "https://ikiraplus-assets.pages.dev/images/app-1797501763973.png",
+        "certificate_footer": true,
+        "sizeBytes": 1594964499
+      }
+    ]
+  }
+}
