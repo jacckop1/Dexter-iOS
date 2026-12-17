@@ -18,11 +18,12 @@ MANIFEST = Path(__file__).with_name("psp_ps1_catalog.json")
 def load_catalog(path=MANIFEST):
     data = json.loads(path.read_text(encoding="utf-8"))
     batches = data["batches"]
+    max_batch = 7 if data.get("parallelLayout") == "round_robin_size" else 6
     seen = set()
     links = set()
     for name, games in batches.items():
-        if not 1 <= len(games) <= 6:
-            raise RuntimeError("Each catalog batch must contain 1 to 6 games")
+        if not 1 <= len(games) <= max_batch:
+            raise RuntimeError(f"Each catalog batch must contain 1 to {max_batch} games")
         for game in games:
             bundle = game["bundleId"].casefold()
             if data.get("platform") == "native":
@@ -45,7 +46,9 @@ def load_catalog(path=MANIFEST):
 async def main():
     batch = required_env("CATALOG_BATCH")
     manifest = os.getenv("CATALOG_MANIFEST", "").strip()
-    batches = load_catalog(Path(__file__).with_name(manifest)) if manifest else load_catalog()
+    manifest_path = Path(__file__).with_name(manifest) if manifest else MANIFEST
+    batches = load_catalog(manifest_path)
+    round_robin = json.loads(manifest_path.read_text(encoding="utf-8")).get("parallelLayout") == "round_robin_size"
     parallel = batch == "all_parallel"
     if not parallel and batch not in batches:
         raise RuntimeError("Unknown catalog batch")
@@ -55,7 +58,13 @@ async def main():
         count = int(os.getenv("CATALOG_EXPECTED_COUNT", "29"))
         if len(games) != count or any(not isinstance(g.get("sizeBytes"), int) or g["sizeBytes"] <= 0 for g in games):
             raise RuntimeError(f"Expected {count} games with verified sizes")
-        if [g["sizeBytes"] for g in games] != sorted(g["sizeBytes"] for g in games):
+        ordered = games
+        if round_robin:
+            groups = list(selected.values())
+            if len(groups) != 6 or count != 40 or sorted(map(len, groups)) != [6, 6, 7, 7, 7, 7]:
+                raise RuntimeError("Expected six balanced batches for 40 games")
+            ordered = [group[i] for i in range(max(map(len, groups))) for group in groups if i < len(group)]
+        if [g["sizeBytes"] for g in ordered] != sorted(g["sizeBytes"] for g in ordered):
             raise RuntimeError("Catalog must be sorted ascending by size")
     client = TelegramClient(StringSession(required_env("TG_STRING_SESSION")),
                             int(required_env("TG_API_ID")), required_env("TG_API_HASH"),
@@ -80,9 +89,9 @@ async def main():
         print(f"Selected {batch}: {len(games)} games", flush=True)
         with tempfile.TemporaryDirectory(prefix="psp-ps1-") as folder:
             root = Path(folder)
-            disk, slots, lock = DiskBudget(root), asyncio.Semaphore(5 if parallel else 3), asyncio.Lock()
+            disk, slots, lock = DiskBudget(root), asyncio.Semaphore((6 if round_robin else 5) if parallel else 3), asyncio.Lock()
             if parallel:
-                positions = {g["bundleId"]: i for i, g in enumerate(games, 1)}
+                positions = {g["bundleId"]: i for i, g in enumerate(ordered, 1)}
                 async def run_group(name, group):
                     print(f"START {name}: {len(group)} games, ascending size", flush=True)
                     answers = []
