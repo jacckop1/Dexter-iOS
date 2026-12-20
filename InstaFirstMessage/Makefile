@@ -5,5 +5,5 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = InstaFirstMessage
 InstaFirstMessage_FILES = Tweak.m
 InstaFirstMessage_CFLAGS = -fobjc-arc
-InstaFirstMessage_FRAMEWORKS = UIKit Foundation QuartzCore
+InstaFirstMessage_FRAMEWORKS = UIKit Foundation QuartzCore CoreGraphics
 include $(THEOS_MAKE_PATH)/tweak.mk
