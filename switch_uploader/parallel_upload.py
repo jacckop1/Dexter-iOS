@@ -48,8 +48,11 @@ SINGLE_URL = "https://sidekit.pro/api/app-library/signed/f681a84c-e335-49e6-b766
 SINGLE_NAME = "SideKit download"
 ALTURATH_BATCH = "single_alturath"
 ALTURATH_NAME = "Alturath download"
+CATALOG_BATCH = "mobile_legends"
+CATALOG_URL = "https://ikiraplus.pages.dev/IPA-AR.json"
+CATALOG_NAME = "Mobile Legends"
 SINGLE_NAMES = {SINGLE_NAME, ALTURATH_NAME}
-MOBILE_TITLES = {"Call of Duty", "PUBG MOBILE", *SINGLE_NAMES}
+MOBILE_TITLES = {"Call of Duty", "PUBG MOBILE", CATALOG_NAME, *SINGLE_NAMES}
 PARALLEL_FILES = 4
 HTTP_CONNECTIONS_PER_FILE = 8
 TG_PARTS_PER_FILE = 6
@@ -66,8 +69,38 @@ def source_expiry(game: Game) -> int:
         return 2**63 - 1
 
 
+def load_mobile_legends() -> list[Game]:
+    with requests.get(CATALOG_URL, timeout=(15, 60)) as response:
+        response.raise_for_status()
+        data = response.json()
+    rows = data if isinstance(data, list) else data.get("apps", [])
+    if not isinstance(rows, list):
+        raise RuntimeError("Unexpected catalog format")
+    matches = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        name = str(row.get("name") or row.get("title") or "").strip()
+        if not re.search(r"\bmobile\s+legends\b", name, re.I):
+            continue
+        versions = row.get("versions")
+        entry = versions[0] if isinstance(versions, list) and versions and isinstance(versions[0], dict) else {}
+        version = str(entry.get("version") or row.get("version") or "").strip()
+        url = str(entry.get("downloadURL") or entry.get("downloadUrl") or entry.get("url") or row.get("downloadURL") or row.get("downloadUrl") or row.get("download_url") or row.get("url") or "").strip()
+        icon = str(row.get("iconURL") or row.get("iconUrl") or row.get("icon") or "").strip()
+        if not version or urlsplit(url).scheme != "https" or not urlsplit(url).hostname:
+            continue
+        filename = safe_filename(f"{CATALOG_NAME} - {version} [ {USER_TAG} ].ipa")
+        matches[(version, url)] = Game(CATALOG_NAME, version, url, icon, filename)
+    if len(matches) != 1:
+        raise RuntimeError(f"Expected exactly one Mobile Legends catalog match; found {len(matches)}")
+    return list(matches.values())
+
+
 def load_batch(raw: str, batch: str, alturath_url: str = "") -> list[Game]:
     """Validate exact titles/versions before using signed URLs; don't log them."""
+    if batch == CATALOG_BATCH:
+        return load_mobile_legends()
     if batch == SINGLE_BATCH:
         return [Game(SINGLE_NAME, "", SINGLE_URL, "", safe_filename(f"SideKit [ {USER_TAG} ].ipa"))]
     if batch in SIDEKIT_INPUT_BATCHES:
@@ -143,7 +176,7 @@ async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lo
             out = Path(folder) / filename
             async with download_limit:
                 print(f"[{label}] START: {game.filename}", flush=True)
-                if game.name in SINGLE_NAMES:
+                if game.name in SINGLE_NAMES or game.name == CATALOG_NAME:
                     # This selection contains only one file; there cannot be
                     # competing disk reservations. Support non-Range sources.
                     size = await asyncio.to_thread(download_single, game.url, out,
@@ -210,7 +243,7 @@ async def run_batch(client, games: list[Game], base: Path) -> list[bool]:
 async def main():
     # Validate all configuration before opening a session.
     batch = os.getenv("GAME_BATCH", "")
-    raw = "" if batch in (SINGLE_BATCH, *SIDEKIT_INPUT_BATCHES, ALTURATH_BATCH) else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
+    raw = "" if batch in (SINGLE_BATCH, *SIDEKIT_INPUT_BATCHES, ALTURATH_BATCH, CATALOG_BATCH) else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
     source = ""
     if batch in (ALTURATH_BATCH, *SIDEKIT_INPUT_BATCHES):
         source = os.getenv("ALTURATH_SOURCE_URL", "").strip() if batch == ALTURATH_BATCH else ""
