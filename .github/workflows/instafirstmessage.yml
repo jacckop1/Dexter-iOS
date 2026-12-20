@@ -25,7 +25,7 @@ jobs:
           codesign --force --sign - dist/InstaFirstMessage.dylib
           file dist/InstaFirstMessage.dylib
           xcrun otool -L dist/InstaFirstMessage.dylib
-          xcrun lipo -verify_arch arm64 dist/InstaFirstMessage.dylib
+          xcrun lipo dist/InstaFirstMessage.dylib -verify_arch arm64
       - uses: actions/upload-artifact@v4
         with:
           name: InstaFirstMessage-arm64
