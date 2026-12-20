@@ -31,7 +31,7 @@ static UIScrollView *MessageList(UIViewController *vc) {
     }
     return best;
 }
-static NSInteger ItemCount(UIScrollView *s) {
+static NSInteger IFMMessageItemCount(UIScrollView *s) {
     NSInteger n=0;
     if([s isKindOfClass:UICollectionView.class]) {
         UICollectionView *c=(id)s; for(NSInteger i=0;i<c.numberOfSections;i++)n+=[c numberOfItemsInSection:i];
@@ -111,7 +111,7 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
     self.reverse=Inverted(s,vc.view);self.nudging=NO;
     self.started=self.lastGrowth=CACurrentMediaTime();
     self.lastHeight=s.contentSize.height;self.lastWidth=s.bounds.size.width;
-    self.lastCount=ItemCount(s);self.changes=self.nudges=0;
+    self.lastCount=IFMMessageItemCount(s);self.changes=self.nudges=0;
     [s.panGestureRecognizer addTarget:self action:@selector(pan:)];
     [self.button setImage:[UIImage systemImageNamed:@"stop.fill"] forState:UIControlStateNormal];
     self.button.accessibilityLabel=@"Stop loading older messages";
@@ -131,7 +131,7 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
     if(!self.visible||!s||!vc.isViewLoaded||!vc.view.window||!IsVisible(s,vc.view)||UIApplication.sharedApplication.applicationState!=UIApplicationStateActive){[self finish:@"Stopped"];return;}
     NSTimeInterval now=CACurrentMediaTime();
     if(now-self.started>=kRunLimit){[self finish:@"Time limit — tap to continue"];return;}
-    CGFloat height=s.contentSize.height;NSInteger count=ItemCount(s);
+    CGFloat height=s.contentSize.height;NSInteger count=IFMMessageItemCount(s);
     if(fabs(s.bounds.size.width-self.lastWidth)>2||Inverted(s,vc.view)!=self.reverse){[self finish:@"Layout changed — retry"];return;}
     if(fabs(height-self.lastHeight)>8||count!=self.lastCount){
         self.lastHeight=height;self.lastCount=count;self.lastGrowth=now;self.changes++;self.nudges=0;self.nudging=NO;
