@@ -1,0 +1,8 @@
+Package: com.kira.instafirstmessage
+Name: InstaFirstMessage
+Version: 0.1
+Architecture: iphoneos-arm
+Description: Experimental jump to oldest loaded Instagram direct message
+Maintainer: Kira
+Author: Kira
+Section: Tweaks

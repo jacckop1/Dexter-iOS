@@ -1,0 +1,44 @@
+name: Build InstaFirstMessage dylib
+on:
+  workflow_dispatch:
+  push:
+    branches: [instafirstmessage]
+    paths:
+      - 'InstaFirstMessage/**'
+      - '.github/workflows/instafirstmessage.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile arm64 iOS dylib
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          xcrun --sdk iphoneos clang -arch arm64 -isysroot "$SDK" \
+            -miphoneos-version-min=15.0 -fobjc-arc -fblocks -O2 \
+            -dynamiclib InstaFirstMessage/Tweak.m -framework Foundation -framework UIKit -framework QuartzCore \
+            -install_name @rpath/InstaFirstMessage.dylib -o dist/InstaFirstMessage.dylib
+          codesign --force --sign - dist/InstaFirstMessage.dylib
+          file dist/InstaFirstMessage.dylib
+          xcrun otool -L dist/InstaFirstMessage.dylib
+          xcrun lipo -verify_arch arm64 dist/InstaFirstMessage.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InstaFirstMessage-arm64
+          path: dist/InstaFirstMessage.dylib
+          if-no-files-found: error
+      - name: Publish experimental release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=instafirstmessage-v0.1
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/InstaFirstMessage.dylib --clobber
+          else
+            gh release create "$TAG" dist/InstaFirstMessage.dylib --target "$GITHUB_SHA" --title "InstaFirstMessage v0.1" --notes "Experimental iOS arm64 dylib. Requires injection and signing. Oldest loaded message is not verified; device testing required." --prerelease
+          fi
