@@ -2,9 +2,10 @@
 #import <objc/runtime.h>
 #import <QuartzCore/QuartzCore.h>
 #import <math.h>
+#import <stdlib.h>
 
 static char kSession;
-static const NSTimeInterval kTick=0.40,kIdleLimit=15.0,kRunLimit=1200.0;
+static const NSTimeInterval kTick=0.80,kIdleLimit=90.0,kRunLimit=1800.0;
 static BOOL IsVisible(UIView *v, UIView *root) {
     for (UIView *p=v;p;p=p.superview) { if(p.hidden||p.alpha<0.02)return NO; if(p==root)return YES; } return NO;
 }
@@ -45,6 +46,35 @@ static BOOL Inverted(UIScrollView *s,UIView *root){
 static CGFloat Low(UIScrollView *s){return -s.adjustedContentInset.top;}
 static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bounds.size.height+s.adjustedContentInset.bottom);}
 
+// Inspect only the visible oldest-edge area; do not read message contents.
+static BOOL IFMVisibleLoading(UIScrollView *s, UIView *root) {
+    CGRect visible=CGRectIntersection([s convertRect:s.bounds toView:root],root.bounds);
+    CGRect band=CGRectMake(CGRectGetMinX(visible),CGRectGetMinY(visible),CGRectGetWidth(visible),MIN(220,CGRectGetHeight(visible)));
+    NSMutableArray<UIView *> *queue=[NSMutableArray arrayWithObject:s];
+    while(queue.count){
+        UIView *v=queue.lastObject;[queue removeLastObject];
+        if(!IsVisible(v,root))continue;
+        CGRect r=[v convertRect:v.bounds toView:root];
+        if(!CGRectIntersectsRect(r,band))continue;
+        if([v isKindOfClass:UIActivityIndicatorView.class]&&[(UIActivityIndicatorView *)v isAnimating])return YES;
+        NSString *name=NSStringFromClass(v.class).lowercaseString;
+        if(([name containsString:@"spinner"]||[name containsString:@"activityindicator"]||[name containsString:@"loadingindicator"])&&v.layer.animationKeys.count)return YES;
+        [queue addObjectsFromArray:v.subviews];
+    }return NO;
+}
+static void IFMDescribeMethods(NSMutableString *out,id object){
+    if(!object)return;
+    for(Class c=[object class];c&&c!=NSObject.class&&c!=UIView.class&&c!=UIViewController.class&&c!=UIScrollView.class;c=class_getSuperclass(c)){
+        unsigned int count=0;Method *methods=class_copyMethodList(c,&count);
+        NSMutableArray<NSString *> *names=[NSMutableArray array];
+        for(unsigned int i=0;i<count;i++){
+            NSString *name=NSStringFromSelector(method_getName(methods[i]));NSString *low=name.lowercaseString;
+            if([low containsString:@"pagination"]||[low containsString:@"older"]||[low containsString:@"loadmore"]||[low containsString:@"fetchmore"]||[low containsString:@"hasmore"]||[low containsString:@"scrollviewdid"]) [names addObject:name];
+        }
+        free(methods);
+        if(names.count)[out appendFormat:@"%@: %@\n",NSStringFromClass(c),[names componentsJoinedByString:@", "]];
+    }
+}
 @interface IFMSession:NSObject
 @property(nonatomic,weak) UIViewController *controller;
 @property(nonatomic,weak) UIScrollView *list;
@@ -52,7 +82,7 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
 @property(nonatomic,strong) UILabel *status;
 @property(nonatomic) BOOL running,visible,reverse,nudging;
 @property(nonatomic) NSUInteger generation,changes,nudges;
-@property(nonatomic) NSTimeInterval started,lastGrowth;
+@property(nonatomic) NSTimeInterval started,lastGrowth,edgeSince,lastMove;
 @property(nonatomic) CGFloat lastHeight,lastWidth;
 @property(nonatomic) NSInteger lastCount;
 -(instancetype)initWithController:(UIViewController *)vc;
@@ -62,6 +92,7 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
 -(void)tick:(NSUInteger)token;
 -(void)schedule:(NSUInteger)token delay:(NSTimeInterval)delay;
 -(void)pan:(UIPanGestureRecognizer *)pan;
+-(void)diagnostics:(UILongPressGestureRecognizer *)gesture;
 @end
 @implementation IFMSession
 -(instancetype)initWithController:(UIViewController *)vc{
@@ -76,6 +107,8 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
         _button.accessibilityLabel=@"Go to oldest messages";
         [_button setImage:[UIImage systemImageNamed:@"arrow.up.to.line"] forState:UIControlStateNormal];
         [_button addTarget:self action:@selector(startOrStop) forControlEvents:UIControlEventTouchUpInside];
+        UILongPressGestureRecognizer *hold=[[UILongPressGestureRecognizer alloc]initWithTarget:self action:@selector(diagnostics:)];
+        hold.minimumPressDuration=.8;[_button addGestureRecognizer:hold];
         _status=[[UILabel alloc]init];
         _status.font=[UIFont systemFontOfSize:12 weight:UIFontWeightSemibold];
         _status.textAlignment=NSTextAlignmentCenter;
@@ -100,7 +133,7 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
     CGFloat x=CGRectGetMaxX(r)-50,y=CGRectGetMinY(r)+8;
     self.button.frame=CGRectMake(x,y,40,40);
     CGFloat width=MIN(250,MAX(0,x-CGRectGetMinX(r)-12));
-    self.status.frame=CGRectMake(x-width-5,y+4,width,32);
+    self.status.frame=CGRectMake(x-width+40,y+46,width,28);
     [root bringSubviewToFront:self.status];[root bringSubviewToFront:self.button];
 }
 -(void)startOrStop{
@@ -109,7 +142,7 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
     if(!self.visible||!s||!vc.view.window)return;
     self.list=s;self.running=YES;self.generation++;
     self.reverse=Inverted(s,vc.view);self.nudging=NO;
-    self.started=self.lastGrowth=CACurrentMediaTime();
+    self.started=self.lastGrowth=CACurrentMediaTime();self.edgeSince=0;self.lastMove=0;
     self.lastHeight=s.contentSize.height;self.lastWidth=s.bounds.size.width;
     self.lastCount=IFMMessageItemCount(s);self.changes=self.nudges=0;
     [s.panGestureRecognizer addTarget:self action:@selector(pan:)];
@@ -117,6 +150,21 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
     self.button.accessibilityLabel=@"Stop loading older messages";
     self.status.text=@"Loading older messages…";self.status.hidden=NO;
     [self tick:self.generation];
+}
+-(void)diagnostics:(UILongPressGestureRecognizer *)gesture{
+    if(gesture.state!=UIGestureRecognizerStateBegan)return;
+    if(self.running)[self finish:@"Stopped for diagnostics"];
+    UIViewController *vc=self.controller;UIScrollView *s=MessageList(vc);
+    if(!vc||!s||vc.presentedViewController)return;
+    NSMutableString *report=[NSMutableString stringWithFormat:@"IFM v0.2\nController: %@\nList: %@\nDelegate: %@\nItems: %ld\nHeight: %.0f\nOffset: %.0f\nInverted: %d\nSpinner: %d\n",NSStringFromClass(vc.class),NSStringFromClass(s.class),NSStringFromClass([s.delegate class]),(long)IFMMessageItemCount(s),s.contentSize.height,s.contentOffset.y,Inverted(s,vc.view),IFMVisibleLoading(s,vc.view)];
+    IFMDescribeMethods(report,vc);IFMDescribeMethods(report,s.delegate);
+    if([s isKindOfClass:UICollectionView.class])IFMDescribeMethods(report,[(UICollectionView *)s dataSource]);
+    if([s isKindOfClass:UITableView.class])IFMDescribeMethods(report,[(UITableView *)s dataSource]);
+    for(UIViewController *child in vc.childViewControllers)IFMDescribeMethods(report,child);
+    UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"InstaFirstMessage diagnostics" message:report preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Copy report" style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action){UIPasteboard.generalPasteboard.string=report;}]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Close" style:UIAlertActionStyleCancel handler:nil]];
+    [vc presentViewController:alert animated:YES completion:nil];
 }
 -(void)pan:(UIPanGestureRecognizer *)pan{
     if(self.running&&pan.state==UIGestureRecognizerStateBegan)[self finish:@"Stopped by touch"];
@@ -134,19 +182,47 @@ static CGFloat High(UIScrollView *s){return MAX(Low(s),s.contentSize.height-s.bo
     CGFloat height=s.contentSize.height;NSInteger count=IFMMessageItemCount(s);
     if(fabs(s.bounds.size.width-self.lastWidth)>2||Inverted(s,vc.view)!=self.reverse){[self finish:@"Layout changed — retry"];return;}
     if(fabs(height-self.lastHeight)>8||count!=self.lastCount){
-        self.lastHeight=height;self.lastCount=count;self.lastGrowth=now;self.changes++;self.nudges=0;self.nudging=NO;
+        BOOL grown=height>self.lastHeight+8||count>self.lastCount;
+        self.lastHeight=height;self.lastCount=count;
+        if(grown){self.lastGrowth=now;self.changes++;self.nudges=0;self.nudging=NO;self.edgeSince=0;}
     }
-    self.status.text=[NSString stringWithFormat:@"Loading older… (%lu)",(unsigned long)self.changes];
     CGFloat low=Low(s),high=High(s),edge=self.reverse?high:low,away=self.reverse?-1:1;
     CGPoint p=s.contentOffset;
-    if(now-self.lastGrowth>=kIdleLimit){
-        if(fabs(p.y-edge)>3){p.y=edge;[s setContentOffset:p animated:NO];}
-        [self finish:@"Oldest loaded — not verified"];return;
+    CGFloat distance=fabs(p.y-edge);
+    BOOL loading=IFMVisibleLoading(s,vc.view);
+    if(loading){
+        if(self.edgeSince==0)self.edgeSince=now;
+        self.status.text=[NSString stringWithFormat:@"Waiting for Instagram · %lus",(unsigned long)(now-self.edgeSince)];
+        if(now-self.edgeSince>=150){[self finish:@"Instagram load timed out — retry"];return;}
+        [self schedule:token delay:1.0];return;
     }
-    if(fabs(p.y-edge)>3||self.nudging){self.nudging=NO;p.y=edge;[s setContentOffset:p animated:NO];}
-    else if(high-low>70&&self.nudges<2&&now-self.lastGrowth>=4.0*(self.nudges+1)){
-        p.y=MIN(high,MAX(low,edge+away*MIN(160.0,(high-low)*.4)));
-        self.nudging=YES;self.nudges++;[s setContentOffset:p animated:NO];
+    if(distance>5){
+        self.edgeSince=0;
+        // Approach the edge in an animated final step to trigger normal pagination.
+        CGFloat step=MAX(200,s.bounds.size.height*.75);
+        if(now-self.lastMove>=kTick){
+            if(distance>step*4){
+                p.y=edge+away*step*2;
+                [s setContentOffset:p animated:NO];
+            }else{
+                p.y=edge+away*MAX(0,distance-step);
+                [s setContentOffset:p animated:YES];
+            }
+            self.lastMove=now;
+        }
+        self.status.text=[NSString stringWithFormat:@"Scrolling older · %lu",(unsigned long)self.changes];
+    }else{
+        if(self.edgeSince==0)self.edgeSince=now;
+        NSTimeInterval idle=now-self.edgeSince;
+        self.status.text=[NSString stringWithFormat:@"Waiting · %lus · %lu",(unsigned long)idle,(unsigned long)self.changes];
+        if(idle>=kIdleLimit){[self finish:@"No older page returned — retry"];return;}
+        // Re-enter the pagination threshold only when no native loader is visible.
+        NSTimeInterval retryDelay=self.nudges==0?8:(self.nudges==1?20:40);
+        if(high-low>70&&self.nudges<3&&idle>=retryDelay){
+            p.y=edge+away*MIN(high-low,MAX(100,s.bounds.size.height*.75));
+            self.nudges++;self.lastMove=now;
+            [s setContentOffset:p animated:YES];
+        }
     }
     [self schedule:token delay:kTick];
 }
