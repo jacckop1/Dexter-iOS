@@ -5,7 +5,7 @@
 #import <stdlib.h>
 
 static char kSession;
-static const NSTimeInterval kTick=0.80,kIdleLimit=90.0,kRunLimit=1800.0;
+static const NSTimeInterval kTick=0.15,kIdleLimit=45.0,kRunLimit=1800.0;
 static BOOL IsVisible(UIView *v, UIView *root) {
     for (UIView *p=v;p;p=p.superview) { if(p.hidden||p.alpha<0.02)return NO; if(p==root)return YES; } return NO;
 }
@@ -75,6 +75,24 @@ static void IFMDescribeMethods(NSMutableString *out,id object){
         if(names.count)[out appendFormat:@"%@: %@\n",NSStringFromClass(c),[names componentsJoinedByString:@", "]];
     }
 }
+// Enumerate method names only, not object contents, credentials, or messages.
+static void IFMDescribePaginationClasses(NSMutableString *out){
+    unsigned int n=0;Class *classes=objc_copyClassList(&n);NSUInteger emitted=0;
+    [out appendString:@"\nPagination class candidates:\n"];
+    for(unsigned int i=0;i<n&&emitted<35;i++){
+        Class c=classes[i];NSString *name=NSStringFromClass(c),*lower=name.lowercaseString;
+        if(![lower containsString:@"direct"]||(![lower containsString:@"thread"]&&![lower containsString:@"message"]&&![lower containsString:@"pagination"]))continue;
+        unsigned int count=0;Method *methods=class_copyMethodList(c,&count);
+        NSMutableArray<NSString *> *hits=[NSMutableArray array];
+        for(unsigned int j=0;j<count&&hits.count<12;j++){
+            NSString *sel=NSStringFromSelector(method_getName(methods[j])),*low=sel.lowercaseString;
+            if([low containsString:@"pagination"]||[low containsString:@"older"]||[low containsString:@"loadmore"]||[low containsString:@"fetchmore"]||[low containsString:@"hasmore"]||[low containsString:@"history"]||[low containsString:@"cursor"]||[low containsString:@"nextpage"]||[low containsString:@"previouspage"])[hits addObject:sel];
+        }
+        free(methods);
+        if(hits.count){[out appendFormat:@"%@: %@\n",name,[hits componentsJoinedByString:@", "]];emitted++;}
+    }
+    free(classes);
+}
 @interface IFMSession:NSObject
 @property(nonatomic,weak) UIViewController *controller;
 @property(nonatomic,weak) UIScrollView *list;
@@ -83,6 +101,7 @@ static void IFMDescribeMethods(NSMutableString *out,id object){
 @property(nonatomic) BOOL running,visible,reverse,nudging;
 @property(nonatomic) NSUInteger generation,changes,nudges;
 @property(nonatomic) NSTimeInterval started,lastGrowth,edgeSince,lastMove;
+@property(nonatomic) BOOL wasLoading;
 @property(nonatomic) CGFloat lastHeight,lastWidth;
 @property(nonatomic) NSInteger lastCount;
 -(instancetype)initWithController:(UIViewController *)vc;
@@ -142,7 +161,7 @@ static void IFMDescribeMethods(NSMutableString *out,id object){
     if(!self.visible||!s||!vc.view.window)return;
     self.list=s;self.running=YES;self.generation++;
     self.reverse=Inverted(s,vc.view);self.nudging=NO;
-    self.started=self.lastGrowth=CACurrentMediaTime();self.edgeSince=0;self.lastMove=0;
+    self.started=self.lastGrowth=CACurrentMediaTime();self.edgeSince=0;self.lastMove=0;self.wasLoading=NO;
     self.lastHeight=s.contentSize.height;self.lastWidth=s.bounds.size.width;
     self.lastCount=IFMMessageItemCount(s);self.changes=self.nudges=0;
     [s.panGestureRecognizer addTarget:self action:@selector(pan:)];
@@ -156,12 +175,13 @@ static void IFMDescribeMethods(NSMutableString *out,id object){
     if(self.running)[self finish:@"Stopped for diagnostics"];
     UIViewController *vc=self.controller;UIScrollView *s=MessageList(vc);
     if(!vc||!s||vc.presentedViewController)return;
-    NSMutableString *report=[NSMutableString stringWithFormat:@"IFM v0.2\nController: %@\nList: %@\nDelegate: %@\nItems: %ld\nHeight: %.0f\nOffset: %.0f\nInverted: %d\nSpinner: %d\n",NSStringFromClass(vc.class),NSStringFromClass(s.class),NSStringFromClass([s.delegate class]),(long)IFMMessageItemCount(s),s.contentSize.height,s.contentOffset.y,Inverted(s,vc.view),IFMVisibleLoading(s,vc.view)];
+    NSMutableString *report=[NSMutableString stringWithFormat:@"IFM v0.3\nController: %@\nList: %@\nDelegate: %@\nItems: %ld\nHeight: %.0f\nOffset: %.0f\nInverted: %d\nSpinner: %d\n",NSStringFromClass(vc.class),NSStringFromClass(s.class),NSStringFromClass([s.delegate class]),(long)IFMMessageItemCount(s),s.contentSize.height,s.contentOffset.y,Inverted(s,vc.view),IFMVisibleLoading(s,vc.view)];
     IFMDescribeMethods(report,vc);IFMDescribeMethods(report,s.delegate);
     if([s isKindOfClass:UICollectionView.class])IFMDescribeMethods(report,[(UICollectionView *)s dataSource]);
     if([s isKindOfClass:UITableView.class])IFMDescribeMethods(report,[(UITableView *)s dataSource]);
     for(UIViewController *child in vc.childViewControllers)IFMDescribeMethods(report,child);
-    UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"InstaFirstMessage diagnostics" message:report preferredStyle:UIAlertControllerStyleAlert];
+    IFMDescribePaginationClasses(report);
+    UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"InstaFirstMessage diagnostics" message:@"Technical report ready. Copy it to share class and method names only." preferredStyle:UIAlertControllerStyleAlert];
     [alert addAction:[UIAlertAction actionWithTitle:@"Copy report" style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action){UIPasteboard.generalPasteboard.string=report;}]];
     [alert addAction:[UIAlertAction actionWithTitle:@"Close" style:UIAlertActionStyleCancel handler:nil]];
     [vc presentViewController:alert animated:YES completion:nil];
@@ -181,48 +201,41 @@ static void IFMDescribeMethods(NSMutableString *out,id object){
     if(now-self.started>=kRunLimit){[self finish:@"Time limit — tap to continue"];return;}
     CGFloat height=s.contentSize.height;NSInteger count=IFMMessageItemCount(s);
     if(fabs(s.bounds.size.width-self.lastWidth)>2||Inverted(s,vc.view)!=self.reverse){[self finish:@"Layout changed — retry"];return;}
-    if(fabs(height-self.lastHeight)>8||count!=self.lastCount){
-        BOOL grown=height>self.lastHeight+8||count>self.lastCount;
+    BOOL changed=fabs(height-self.lastHeight)>8||count!=self.lastCount;
+    BOOL grown=height>self.lastHeight+8||count>self.lastCount;
+    if(changed){
         self.lastHeight=height;self.lastCount=count;
         if(grown){self.lastGrowth=now;self.changes++;self.nudges=0;self.nudging=NO;self.edgeSince=0;}
     }
     CGFloat low=Low(s),high=High(s),edge=self.reverse?high:low,away=self.reverse?-1:1;
     CGPoint p=s.contentOffset;
     CGFloat distance=fabs(p.y-edge);
-    BOOL loading=IFMVisibleLoading(s,vc.view);
-    if(loading){
-        if(self.edgeSince==0)self.edgeSince=now;
-        self.status.text=[NSString stringWithFormat:@"Waiting for Instagram · %lus",(unsigned long)(now-self.edgeSince)];
-        if(now-self.edgeSince>=150){[self finish:@"Instagram load timed out — retry"];return;}
-        [self schedule:token delay:1.0];return;
-    }
+    // Never let a visible spinner prevent advancing to newly inserted messages.
     if(distance>5){
         self.edgeSince=0;
-        // Approach the edge in an animated final step to trigger normal pagination.
-        CGFloat step=MAX(200,s.bounds.size.height*.75);
         if(now-self.lastMove>=kTick){
-            if(distance>step*4){
-                p.y=edge+away*step*2;
-                [s setContentOffset:p animated:NO];
-            }else{
-                p.y=edge+away*MAX(0,distance-step);
-                [s setContentOffset:p animated:YES];
-            }
-            self.lastMove=now;
+            p.y=edge;[s setContentOffset:p animated:NO];self.lastMove=now;
         }
-        self.status.text=[NSString stringWithFormat:@"Scrolling older · %lu",(unsigned long)self.changes];
-    }else{
-        if(self.edgeSince==0)self.edgeSince=now;
-        NSTimeInterval idle=now-self.edgeSince;
-        self.status.text=[NSString stringWithFormat:@"Waiting · %lus · %lu",(unsigned long)idle,(unsigned long)self.changes];
-        if(idle>=kIdleLimit){[self finish:@"No older page returned — retry"];return;}
-        // Re-enter the pagination threshold only when no native loader is visible.
-        NSTimeInterval retryDelay=self.nudges==0?8:(self.nudges==1?20:40);
-        if(high-low>70&&self.nudges<3&&idle>=retryDelay){
-            p.y=edge+away*MIN(high-low,MAX(100,s.bounds.size.height*.75));
-            self.nudges++;self.lastMove=now;
-            [s setContentOffset:p animated:YES];
-        }
+        self.status.text=[NSString stringWithFormat:@"Jumping older · %lu",(unsigned long)self.changes];
+        [self schedule:token delay:kTick];return;
+    }
+    if(self.edgeSince==0)self.edgeSince=now;
+    NSTimeInterval idle=now-self.edgeSince;
+    BOOL loading=IFMVisibleLoading(s,vc.view);
+    if(self.wasLoading&&!loading){self.lastGrowth=now;}
+    self.wasLoading=loading;
+    self.status.text=[NSString stringWithFormat:@"%@ · %lu · %lus",loading?@"Fetching":@"At edge",(unsigned long)self.changes,(unsigned long)idle];
+    if(idle>=(loading?90.0:kIdleLimit)){
+        [self finish:loading?@"Instagram did not return a page":@"No older page returned — retry"];return;
+    }
+    // Only retry the threshold when the app is not visibly fetching.
+    // A stale spinner is not a reliable end-of-history signal.
+    NSTimeInterval retryDelay=self.nudges==0?2.0:(self.nudges==1?5.0:10.0);
+    if(!loading&&high-low>70&&self.nudges<3&&now-self.lastMove>=retryDelay){
+        p.y=edge+away*MIN(high-low,MAX(100,s.bounds.size.height*.55));
+        self.nudges++;self.lastMove=now;
+        [s setContentOffset:p animated:NO];
+        [self schedule:token delay:.20];return;
     }
     [self schedule:token delay:kTick];
 }

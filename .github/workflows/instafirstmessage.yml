@@ -36,9 +36,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG=instafirstmessage-v0.2
+          TAG=instafirstmessage-v0.3
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/InstaFirstMessage.dylib --clobber
           else
-            gh release create "$TAG" dist/InstaFirstMessage.dylib --target "$GITHUB_SHA" --title "InstaFirstMessage v0.2" --notes "Experimental iOS arm64 dylib. Requires injection and signing. Improved pagination waiting, animated approach, and long-press diagnostics. Device testing required." --prerelease
+            gh release create "$TAG" dist/InstaFirstMessage.dylib --target "$GITHUB_SHA" --title "InstaFirstMessage v0.3" --notes "Experimental iOS arm64 dylib. Requires injection and signing. Faster page advancement and expanded pagination diagnostics. Device testing required." --prerelease
           fi
