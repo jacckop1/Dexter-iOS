@@ -18,6 +18,7 @@ on:
           - single_sidekit_2
           - single_sidekit_3
           - single_alturath
+          - mobile_legends
           - all_batches
       source_url:
         description: "For single_sidekit_2, single_sidekit_3 or single_alturath: signed download URL; other batches ignore it"
