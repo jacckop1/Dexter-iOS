@@ -51,7 +51,10 @@ ALTURATH_NAME = "Alturath download"
 CATALOG_BATCH = "mobile_legends"
 CATALOG_URL = "https://ikiraplus.pages.dev/IPA-AR.json"
 CATALOG_NAME = "Mobile Legends"
-SINGLE_NAMES = {SINGLE_NAME, ALTURATH_NAME}
+UNBRANDED_BATCH = "single_codev_unbranded"
+UNBRANDED_NAME = "Tencent codev direct download"
+UNBRANDED_URL = "https://dl.ikiraplus.workers.dev/dl/tencent_tmgp_codev-1.23.0"
+SINGLE_NAMES = {SINGLE_NAME, ALTURATH_NAME, UNBRANDED_NAME}
 MOBILE_TITLES = {"Call of Duty", "PUBG MOBILE", CATALOG_NAME, *SINGLE_NAMES}
 PARALLEL_FILES = 4
 HTTP_CONNECTIONS_PER_FILE = 8
@@ -99,6 +102,8 @@ def load_mobile_legends() -> list[Game]:
 
 def load_batch(raw: str, batch: str, alturath_url: str = "") -> list[Game]:
     """Validate exact titles/versions before using signed URLs; don't log them."""
+    if batch == UNBRANDED_BATCH:
+        return [Game(UNBRANDED_NAME, "1.23.0", UNBRANDED_URL, "", "tencent_tmgp_codev-1.23.0.ipa")]
     if batch == CATALOG_BATCH:
         return load_mobile_legends()
     if batch == SINGLE_BATCH:
@@ -197,6 +202,10 @@ async def process_game(client, game: Game, index: int, disk: DiskBudget, send_lo
                         raise RuntimeError("Downloaded file is not a ZIP/IPA")
                 if game.name in SINGLE_NAMES:
                     filename = await asyncio.to_thread(ipa_filename, out, filename)
+                    if game.name == UNBRANDED_NAME:
+                        suffix = f" [ {USER_TAG} ].ipa"
+                        if filename.endswith(suffix):
+                            filename = filename.removesuffix(suffix) + ".ipa"
                     if filename != out.name:
                         renamed = out.with_name(filename)
                         out.rename(renamed)
@@ -243,7 +252,7 @@ async def run_batch(client, games: list[Game], base: Path) -> list[bool]:
 async def main():
     # Validate all configuration before opening a session.
     batch = os.getenv("GAME_BATCH", "")
-    raw = "" if batch in (SINGLE_BATCH, *SIDEKIT_INPUT_BATCHES, ALTURATH_BATCH, CATALOG_BATCH) else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
+    raw = "" if batch in (SINGLE_BATCH, *SIDEKIT_INPUT_BATCHES, ALTURATH_BATCH, CATALOG_BATCH, UNBRANDED_BATCH) else Path(__file__).with_name("temporary_urls.txt").read_text(encoding="utf-8")
     source = ""
     if batch in (ALTURATH_BATCH, *SIDEKIT_INPUT_BATCHES):
         source = os.getenv("ALTURATH_SOURCE_URL", "").strip() if batch == ALTURATH_BATCH else ""
