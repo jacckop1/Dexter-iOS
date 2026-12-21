@@ -1,0 +1,46 @@
+name: Codev IPA to Saved Messages
+run-name: "Codev 1.23.0 - unbranded filename"
+on:
+  push:
+    branches: [saved-message-reupload]
+    paths:
+      - '.github/workflows/codev-unbranded-upload.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-premium-codev-unbranded
+  cancel-in-progress: false
+
+jobs:
+  send-games:
+    name: "Download and upload games in parallel"
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
+      GAME_BATCH: single_codev_unbranded
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: python -m pip install -r switch_uploader/requirements.txt
+
+      - name: Offline tests
+        run: python -m unittest discover -s switch_uploader -p 'test_*.py' -v
+
+      - name: Upload chosen batch in parallel
+        run: python switch_uploader/parallel_upload.py
