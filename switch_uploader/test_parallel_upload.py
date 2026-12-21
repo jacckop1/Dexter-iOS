@@ -169,3 +169,24 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(await process_game(client, game, 1, DiskBudget(base), asyncio.Lock(), base, asyncio.Semaphore(1), asyncio.Semaphore(1)))
             self.assertEqual(send.await_args.args[2], "Test App - 2.3.4 [ @iKiraPlus ].ipa")
             self.assertEqual(send.await_args.kwargs, {"caption": ""})
+
+    async def test_codev_only_omits_brand_from_filename(self):
+        import plistlib
+        import zipfile
+        game = load_batch("", "single_codev_unbranded")[0]
+        self.assertEqual(game.url, "https://dl.ikiraplus.workers.dev/dl/tencent_tmgp_codev-1.23.0")
+        self.assertEqual(game.filename, "tencent_tmgp_codev-1.23.0.ipa")
+        self.assertTrue(load_batch("", "single_sidekit")[0].filename.endswith(" [ @iKiraPlus ].ipa"))
+        client = AsyncMock()
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            def fake_download(url, output, available, **kwargs):
+                with zipfile.ZipFile(output, "w") as archive:
+                    archive.writestr("Payload/Test.app/Info.plist", plistlib.dumps({
+                        "CFBundleDisplayName": "Test Game", "CFBundleShortVersionString": "1.23.0"}))
+                return output.stat().st_size
+            send = AsyncMock(return_value=object())
+            with patch("parallel_upload.download_single", side_effect=fake_download), patch("parallel_upload.send_game_document", new=send):
+                self.assertTrue(await process_game(client, game, 1, DiskBudget(base), asyncio.Lock(), base, asyncio.Semaphore(1), asyncio.Semaphore(1)))
+            self.assertEqual(send.await_args.args[2], "Test Game - 1.23.0.ipa")
+            self.assertEqual(send.await_args.kwargs, {"caption": ""})
